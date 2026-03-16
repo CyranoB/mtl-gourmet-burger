@@ -9,7 +9,7 @@ A Firebase-native Next.js 15 SaaS boilerplate for service marketplaces and appoi
 - **Database**: Firestore
 - **Payments**: Stripe (subscriptions + one-time)
 - **Email**: Resend + React Email
-- **Styling**: Tailwind CSS + DaisyUI + shadcn/ui
+- **Styling**: Tailwind CSS + shadcn/ui
 - **Deployment**: Firebase App Hosting
 
 ## Getting Started
