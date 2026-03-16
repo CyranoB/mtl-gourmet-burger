@@ -2,28 +2,7 @@ import Link from "next/link";
 import { getSEOTags } from "@/libs/seo";
 import config from "@/config";
 
-// CHATGPT PROMPT TO GENERATE YOUR TERMS & SERVICES — replace with your own data 👇
-
-// 1. Go to https://chat.openai.com/
-// 2. Copy paste bellow
-// 3. Replace the data with your own (if needed)
-// 4. Paste the answer from ChatGPT directly in the <pre> tag below
-
-// You are an excellent lawyer.
-
-// I need your help to write a simple Terms & Services for my website. Here is some context:
-// - Website: https://micro.st
-// - Name: MicroSassFast
-// - Contact information: marc@micro.st
-// - Description: A JavaScript code boilerplate to help entrepreneurs launch their startups faster
-// - Ownership: when buying a package, users can download code to create apps. They own the code but they do not have the right to resell it. They can ask for a full refund within 7 day after the purchase.
-// - User data collected: name, email and payment information
-// - Non-personal data collection: web cookies
-// - Link to privacy-policy: https://micro.st/privacy-policy
-// - Governing Law: France
-// - Updates to the Terms: users will be updated by email
-
-// Please write a simple Terms & Services for my site. Add the current date. Do not add or explain your reasoning. Answer:
+// TODO: Replace this placeholder Terms of Service with your own legal text
 
 export const metadata = getSEOTags({
   title: `Terms and Conditions | ${config.appName}`,
@@ -57,39 +36,35 @@ const TOS = () => {
           className="leading-relaxed whitespace-pre-wrap text-white"
           style={{ fontFamily: "sans-serif" }}
         >
-          {`Last Updated: September 26, 2023
+          {`Last Updated: [DATE]
 
-Welcome to MicroSassFast!
+Welcome to ${config.appName}!
 
-These Terms of Service ("Terms") govern your use of the MicroSassFast website at https://micro.st ("Website") and the services provided by MicroSassFast. By using our Website and services, you agree to these Terms.
+These Terms of Service ("Terms") govern your use of the ${config.appName} website at https://${config.domainName} ("Website") and the services provided by ${config.appName}. By using our Website and services, you agree to these Terms.
 
-1. Description of MicroSassFast
+1. Description of Service
 
-MicroSassFast is a platform that offers a JavaScript code boilerplate to assist entrepreneurs in launching their startups more efficiently.
+${config.appName} is a platform for booking appointments with local service professionals.
 
-2. Ownership and Usage Rights
+2. User Data and Privacy
 
-When you purchase a package from MicroSassFast, you gain the right to download and use the code provided for creating applications. You own the code you create but do not have the right to resell it. We offer a full refund within 7 days of purchase, as specified in our refund policy.
+We collect and store user data, including name, email, and payment information, as necessary to provide our services. For details on how we handle your data, please refer to our Privacy Policy at https://${config.domainName}/privacy-policy.
 
-3. User Data and Privacy
-
-We collect and store user data, including name, email, and payment information, as necessary to provide our services. For details on how we handle your data, please refer to our Privacy Policy at https://micro.st/privacy-policy.
-
-4. Non-Personal Data Collection
+3. Non-Personal Data Collection
 
 We use web cookies to collect non-personal data for the purpose of improving our services and user experience.
 
-5. Governing Law
+4. Governing Law
 
-These Terms are governed by the laws of France.
+These Terms are governed by the laws of [YOUR JURISDICTION].
 
-6. Updates to the Terms
+5. Updates to the Terms
 
 We may update these Terms from time to time. Users will be notified of any changes via email.
 
-For any questions or concerns regarding these Terms of Service, please contact us at marc@micro.st.
+For any questions or concerns regarding these Terms of Service, please contact us at hello@${config.domainName}.
 
-Thank you for using MicroSassFast!`}
+Thank you for using ${config.appName}!`}
         </pre>
       </div>
     </main>
