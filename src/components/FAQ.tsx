@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Heading } from "@/components";
+import Heading from "@/components/heading";
 import {
   Accordion,
   AccordionContent,

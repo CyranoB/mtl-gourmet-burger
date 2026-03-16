@@ -9,15 +9,18 @@ const stripe = stripeService.stripe;
 
 export async function POST(req: NextRequest) {
   try {
-    // Authenticate via session cookie
-    const decodedToken = await verifyApiAuth(req);
+    // Parallelize auth verification and body parsing (independent operations)
+    const [decodedToken, body] = await Promise.all([
+      verifyApiAuth(req),
+      req.json() as Promise<{ priceId?: string }>,
+    ]);
     if (!decodedToken) {
       return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
     }
     const uid = decodedToken.uid;
     const email = decodedToken.email;
 
-    const { priceId } = await req.json() as { priceId?: string };
+    const { priceId } = body;
 
     if (!priceId) {
       return NextResponse.json({ error: 'Price ID is required' }, { status: 400 });

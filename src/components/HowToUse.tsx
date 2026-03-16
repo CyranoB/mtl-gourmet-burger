@@ -1,4 +1,5 @@
-import { Heading, LazyLoadIframe } from "@/components";
+import Heading from "@/components/heading";
+import LazyLoadIframe from "@/components/lazy-load-iframe";
 
 const HowToUse = () => {
   return (

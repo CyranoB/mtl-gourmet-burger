@@ -1,4 +1,4 @@
-import { Quote } from "@/icons";
+import Quote from "@/icons/quote";
 import Image from "next/image";
 import ProfilePic from "@/assets/images/profile-pic.svg";
 

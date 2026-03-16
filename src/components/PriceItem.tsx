@@ -1,10 +1,10 @@
 "use client";
 
 import React, { FC } from "react";
-import { Check, X } from "lucide-react";
 import Link from "next/link";
 import CheckoutButton from "./CheckoutButton";
-import { NotInclude, Tick } from "@/icons";
+import NotInclude from "@/icons/not-include";
+import Tick from "@/icons/tick";
 
 interface PriceItemProps {
   item: StripeProduct;

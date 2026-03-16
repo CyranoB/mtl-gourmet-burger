@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@/components";
+import Heading from "@/components/heading";
 import Image from "next/image";
 import MImage1 from "@/assets/images/marketing1.svg";
 import MImage2 from "@/assets/images/marketing2.svg";

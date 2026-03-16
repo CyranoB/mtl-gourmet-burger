@@ -1,16 +1,17 @@
+import { cache } from 'react'
 import { adminDb } from '@/libs/firebase-admin'
 import { Subscription } from '@/types/subscription'
 
 const subscriptionsRef = adminDb.collection('subscriptions')
 const audiencesRef = adminDb.collection('audiences')
 
-export async function getSubscriptionByUserId(uid: string): Promise<Subscription | null> {
+export const getSubscriptionByUserId = cache(async (uid: string): Promise<Subscription | null> => {
 	const doc = await subscriptionsRef.doc(uid).get()
 	if (!doc.exists) return null
 	return { id: doc.id, ...doc.data() } as Subscription
-}
+})
 
-export async function getSubscriptionByStripeCustomerId(stripeCustomerId: string): Promise<Subscription | null> {
+export const getSubscriptionByStripeCustomerId = cache(async (stripeCustomerId: string): Promise<Subscription | null> => {
 	const snapshot = await subscriptionsRef
 		.where('stripe_customer_id', '==', stripeCustomerId)
 		.limit(1)
@@ -18,9 +19,9 @@ export async function getSubscriptionByStripeCustomerId(stripeCustomerId: string
 	if (snapshot.empty) return null
 	const doc = snapshot.docs[0]
 	return { id: doc.id, ...doc.data() } as Subscription
-}
+})
 
-export async function getSubscriptionByStripeSubId(stripeSubId: string): Promise<Subscription | null> {
+export const getSubscriptionByStripeSubId = cache(async (stripeSubId: string): Promise<Subscription | null> => {
 	const snapshot = await subscriptionsRef
 		.where('sub_stripe_id', '==', stripeSubId)
 		.limit(1)
@@ -28,7 +29,7 @@ export async function getSubscriptionByStripeSubId(stripeSubId: string): Promise
 	if (snapshot.empty) return null
 	const doc = snapshot.docs[0]
 	return { id: doc.id, ...doc.data() } as Subscription
-}
+})
 
 export async function upsertSubscription(uid: string, data: Partial<Subscription>) {
 	const { id, ...writeData } = data as any

@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
-import { Logo } from "@/components";
+import Logo from "@/components/logo";
 import Link from "next/link";
 import NavLinks from "@/components/nav-links";
-import { Telegram, Youtube } from "@/icons";
+import Telegram from "@/icons/telegram";
+import Youtube from "@/icons/youtube";
 import footerBg from "@/assets/images/footer-bg1.svg";
 import footerBgDark from "@/assets/images/footer-bg2.svg";
 

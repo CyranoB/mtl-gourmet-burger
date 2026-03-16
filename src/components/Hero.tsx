@@ -3,8 +3,8 @@ import heroBg from '@/assets/images/hero-bg1.svg'
 import heroBgDark from '@/assets/images/hero-bg2.svg'
 import toolImg from '@/assets/images/tools1.png'
 import toolImgDark from '@/assets/images/tools2.png'
-import { IconButton } from '@/components'
-import { RightArrow } from '@/icons'
+import IconButton from '@/components/icon-button'
+import RightArrow from '@/icons/right-arrow'
 import Image from 'next/image'
 
 const avatars: {

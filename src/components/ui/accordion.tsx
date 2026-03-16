@@ -2,7 +2,9 @@
 
 import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { Cross, OpenFaq, OpenFaq2 } from "@/icons";
+import Cross from "@/icons/cross";
+import OpenFaq from "@/icons/open-faq";
+import OpenFaq2 from "@/icons/open-faq2";
 
 import {cn} from "@/helpers/utils";
 

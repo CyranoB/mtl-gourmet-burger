@@ -1,5 +1,6 @@
 'use client'
-import { IconButton, Logo } from '@/components'
+import IconButton from '@/components/icon-button'
+import Logo from '@/components/logo'
 import ButtonSignin from '@/components/ButtonSignin'
 import NavLinks from '@/components/nav-links'
 import {
@@ -9,7 +10,12 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@/components/ui/sheet'
-import { Demo, Moon, OpenNav, Pricing, RightArrow, Sun } from '@/icons'
+import Demo from '@/icons/demo'
+import Moon from '@/icons/moon'
+import OpenNav from '@/icons/open-nav'
+import Pricing from '@/icons/pricing'
+import RightArrow from '@/icons/right-arrow'
+import Sun from '@/icons/sun'
 import { ScrollToSection } from '@/utils/scroll-to-section'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'

@@ -1,21 +1,19 @@
-import { Heading } from "@/components";
-import {
-  Auth,
-  Database,
-  Email,
-  Landing,
-  Licence,
-  Licence2,
-  NextJs,
-  Payment,
-  Resend,
-  Seo,
-  Shadecn,
-  Stripe,
-  Tailwind,
-  Typescript,
-  Ui,
-} from "@/icons";
+import Heading from "@/components/heading";
+import Auth from "@/icons/auth";
+import Database from "@/icons/database";
+import Email from "@/icons/email";
+import Landing from "@/icons/landing";
+import Licence from "@/icons/licence";
+import Licence2 from "@/icons/licence2";
+import NextJs from "@/icons/next-js";
+import Payment from "@/icons/payment";
+import Resend from "@/icons/resend";
+import Seo from "@/icons/seo";
+import Shadecn from "@/icons/shadecn";
+import Stripe from "@/icons/stripe";
+import Tailwind from "@/icons/tailwind";
+import Typescript from "@/icons/typescript";
+import Ui from "@/icons/ui";
 import Image from "next/image";
 import StopCodingBg from "@/assets/images/stop-coding-bg1.svg";
 import StopCodingBgDark from "@/assets/images/stop-coding-bg2.svg";

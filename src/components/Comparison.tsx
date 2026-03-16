@@ -1,5 +1,6 @@
-import { Heading, Logo } from "@/components";
-import { Tick } from "@/icons";
+import Heading from "@/components/heading";
+import Logo from "@/components/logo";
+import Tick from "@/icons/tick";
 import Image from "next/image";
 import VsImg from "@/assets/images/vs.svg";
 import VsColImg from "@/assets/images/vs-col.svg";

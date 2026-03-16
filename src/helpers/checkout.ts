@@ -1,6 +1,15 @@
-import { loadStripe } from '@stripe/stripe-js';
+import type { Stripe } from '@stripe/stripe-js';
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+let stripePromise: Promise<Stripe | null> | null = null;
+
+function getStripe() {
+	if (!stripePromise) {
+		stripePromise = import('@stripe/stripe-js').then(({ loadStripe }) =>
+			loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+		);
+	}
+	return stripePromise;
+}
 
 export const handleCheckoutProcess = async (
     priceId: string,
@@ -32,7 +41,7 @@ export const handleCheckoutProcess = async (
         throw new Error('No sessionId received from the server');
       }
 
-      const stripe = await stripePromise;
+      const stripe = await getStripe();
       if (!stripe) {
         throw new Error('Failed to load Stripe');
       }

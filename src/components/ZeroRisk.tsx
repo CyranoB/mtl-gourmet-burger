@@ -1,4 +1,4 @@
-import { Heading } from "@/components";
+import Heading from "@/components/heading";
 import Image from "next/image";
 import MainBG from "@/assets/images/zero-risk-bg1.svg";
 import MainBGDark from "@/assets/images/zero-risk-bg2.svg";

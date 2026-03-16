@@ -1,5 +1,8 @@
-import { Heading, IconButton } from "@/components";
-import { Tick, NotInclude, RightArrow } from "@/icons";
+import Heading from "@/components/heading";
+import IconButton from "@/components/icon-button";
+import Tick from "@/icons/tick";
+import NotInclude from "@/icons/not-include";
+import RightArrow from "@/icons/right-arrow";
 import Image from "next/image";
 import pricingBg from "@/assets/images/pricing-bg1.svg";
 import pricingBgDark from "@/assets/images/pricing-bg2.svg";

@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { Heading, Logo } from "@/components";
+import Heading from "@/components/heading";
+import Logo from "@/components/logo";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/helpers/utils";
 import { Save } from "lucide-react";

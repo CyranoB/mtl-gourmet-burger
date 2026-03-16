@@ -11,7 +11,7 @@ import Comparison from "@/components/Comparison";
 export default function Home() {
   return (
     <>
-      <Suspense>
+      <Suspense fallback={null}>
         <Header />
       </Suspense>
       <main>

@@ -1,9 +1,10 @@
 'use client';
 
-import { ReactNode } from "react";
+import { ReactNode, lazy, Suspense } from "react";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "react-hot-toast";
-import { Tooltip } from "react-tooltip";
+
+const LazyTooltip = lazy(() => import("react-tooltip").then(m => ({ default: m.Tooltip })));
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -27,10 +28,12 @@ export function Providers({ children }: { children: ReactNode }) {
         }}
       />
       
-      <Tooltip
-        id="tooltip"
-        className="z-[60] !opacity-100 max-w-sm shadow-lg"
-      />
+      <Suspense fallback={null}>
+        <LazyTooltip
+          id="tooltip"
+          className="z-[60] !opacity-100 max-w-sm shadow-lg"
+        />
+      </Suspense>
     </>
   );
 }
