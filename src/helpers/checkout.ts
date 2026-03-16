@@ -1,16 +1,3 @@
-import type { Stripe } from '@stripe/stripe-js';
-
-let stripePromise: Promise<Stripe | null> | null = null;
-
-function getStripe() {
-	if (!stripePromise) {
-		stripePromise = import('@stripe/stripe-js').then(({ loadStripe }) =>
-			loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
-		);
-	}
-	return stripePromise;
-}
-
 export const handleCheckoutProcess = async (
     priceId: string,
     setLoading: (loading: boolean) => void,
@@ -36,21 +23,12 @@ export const handleCheckoutProcess = async (
 
       const data = await response.json();
 
-      if (!data.sessionId) {
+      if (!data.checkoutUrl) {
         console.error('Server response:', data);
-        throw new Error('No sessionId received from the server');
+        throw new Error('No checkout URL received from the server');
       }
 
-      const stripe = await getStripe();
-      if (!stripe) {
-        throw new Error('Failed to load Stripe');
-      }
-
-      const { error: stripeError } = await stripe.redirectToCheckout({ sessionId: data.sessionId });
-      if (stripeError) {
-        console.error('Stripe redirectToCheckout error:', stripeError);
-        throw stripeError;
-      }
+      window.location.href = data.checkoutUrl;
     } catch (error) {
       console.error('Checkout error:', error);
       setError(error instanceof Error ? error.message : 'An unexpected error occurred');
