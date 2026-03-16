@@ -3,11 +3,22 @@
 	"version": "0.1.0",
 	"private": true,
 	"description": "Firebase-native Next.js 15 SaaS boilerplate for service marketplaces and appointment booking",
-	"license": "UNLICENSED",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/CyranoB/skeleton-app.git"
 	},
+	"keywords": [
+		"nextjs",
+		"saas",
+		"boilerplate",
+		"firebase",
+		"stripe",
+		"react",
+		"tailwindcss",
+		"appointment-booking",
+		"service-marketplace"
+	],
 	"engines": {
 		"node": ">=20"
 	},

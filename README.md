@@ -152,4 +152,4 @@ In production, the Admin SDK uses Application Default Credentials (ADC) automati
 
 ## License
 
-Private — not for redistribution.
+MIT — see [LICENSE](LICENSE).
