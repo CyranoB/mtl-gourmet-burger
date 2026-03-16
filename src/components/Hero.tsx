@@ -68,8 +68,8 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 					))}
 				</div>
 				<div className='text-base font-medium text-[#7B7E83] dark:text-[#808389]'>
-					<span className='text-black1 dark:text-white'>25</span> makers ship
-					faster
+					<span className='text-black1 dark:text-white'>500+</span> happy
+					customers
 				</div>
 			</div>
 		</div>
@@ -99,17 +99,17 @@ const HeroV2 = () => {
 				<div className='flex justify-between lg:items-center flex-col lg:flex-row gap-8'>
 					<div className='lg:w-[45%] max-w-[529px]'>
 						<h1 className='text-[42px] leading-[50px] font-bold text-black1 dark:text-white'>
-							Launch Your App Fast
+							Find Local Professionals You Can Trust
 						</h1>
 						<p className='text-[#7B7E83] dark:text-[#808389] font-inter text-base font-medium my-6'>
-							The Next.js + Firebase skeleton with auth, payments, and
-							everything you need to build your service marketplace.
+							Browse verified professionals, read real reviews, book
+							appointments instantly, and pay securely — all in one place.
 						</p>
 						<div className='w-fit'>
 							<IconButton text='Get Started' icon={<RightArrow />} />
 						</div>
 						<p className='mt-4 mb-8 text-xs font-semibold text-[#7B7E83] dark:text-[#5A5E66]'>
-							Auth + Payments + Firebase
+							Vetted Pros · Easy Booking · Secure Payments
 						</p>
 						<TestimonialsAvatars />
 					</div>

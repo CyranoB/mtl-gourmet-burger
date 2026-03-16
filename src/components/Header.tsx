@@ -24,13 +24,13 @@ import { useEffect } from 'react'
 const nav_links = [
 	{
 		icon: <Demo />,
-		title: 'Demo',
-		link: '/',
+		title: 'Features',
+		link: '#features',
 	},
 	{
 		icon: <Pricing />,
 		title: 'Pricing',
-		link: '/',
+		link: '#pricing',
 	},
 ]
 
@@ -90,7 +90,7 @@ const MobileNav = () => {
 				</div>
 				<div
 					onClick={() => {
-						ScrollToSection('1')
+						ScrollToSection('pricing')
 					}}
 					className='mb-8 mx-auto w-fit block'
 				>

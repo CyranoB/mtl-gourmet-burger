@@ -18,14 +18,16 @@ const NavLinks = ({ nav_links, isFooter = false }: PropsTypes) => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleNavigate = (item: any, index: number) => {
-    if (pathname === "/" && item?.link === "/") {
-      ScrollToSection(index.toString());
+  const handleNavigate = (item: NavLink) => {
+    if (item.link.startsWith("#")) {
+      const id = item.link.replace("#", "");
+      if (pathname === "/") {
+        ScrollToSection(id);
+      } else {
+        router.push("/" + item.link);
+      }
     } else {
-      router.push(item?.link);
-      setTimeout(() => {
-        ScrollToSection(index.toString());
-      }, 1500);
+      router.push(item.link);
     }
   };
 
@@ -36,7 +38,7 @@ const NavLinks = ({ nav_links, isFooter = false }: PropsTypes) => {
       } gap-x-8 gap-y-6`}
     >
       {nav_links?.map((item: NavLink, index: number) =>
-        pathname === "/" && item?.link === "/" ? (
+        item.link.startsWith("#") ? (
           <p
             key={index}
             className={`text-black1 dark:text-white cursor-pointer hover:text-primary dark:hover:text-primary transition-colors duration-300 ease-in-out ${
@@ -47,7 +49,7 @@ const NavLinks = ({ nav_links, isFooter = false }: PropsTypes) => {
             style={{
               lineHeight: "normal",
             }}
-            onClick={() => handleNavigate(item, index)}
+            onClick={() => handleNavigate(item)}
           >
             <span>{item?.icon}</span> {item?.title}
           </p>
@@ -63,7 +65,6 @@ const NavLinks = ({ nav_links, isFooter = false }: PropsTypes) => {
             style={{
               lineHeight: "normal",
             }}
-            onClick={() => handleNavigate(item, index)}
           >
             <span>{item?.icon}</span> {item?.title}
           </Link>

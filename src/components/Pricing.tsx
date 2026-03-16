@@ -10,106 +10,79 @@ import pricingBgDark from "@/assets/images/pricing-bg2.svg";
 const pricing_card = [
   {
     id: 1,
-    title: "Starter",
-    price_before: "$307",
-    price_now: "$207",
+    title: "Basic",
+    price_before: null,
+    price_now: "Free",
     is_best_deal: false,
-    btn_link: "https://buy.stripe.com/5kA5nF3pxdgh2bK5kn",
+    btn_link: "#",
     features: [
       {
         id: 1,
-        text: "NextJS boilerplate",
+        text: "Browse pro profiles",
       },
       {
         id: 2,
-        text: "Auth & User Profile",
+        text: "Read reviews & ratings",
       },
       {
         id: 3,
-        text: "SEO",
+        text: "Book up to 3 appointments/month",
       },
       {
         id: 4,
-        text: "Resend emails",
+        text: "Email confirmations",
       },
       {
         id: 5,
-        text: "Stripe payments",
+        text: "Basic search filters",
       },
       {
         id: 6,
-        text: "Firestore database",
+        text: "Priority support",
+        not_included: true,
       },
       {
         id: 7,
-        text: "Components & animations",
-      },
-      {
-        id: 8,
-        text: "User Dashboard",
-      },
-      {
-        id: 9,
-        text: "Firebase App Hosting",
-      },
-      {
-        id: 10,
-        text: "Waiting list",
+        text: "Pro dashboard",
         not_included: true,
       },
     ],
   },
   {
     id: 2,
-    title: "Full package",
-    price_before: "$347",
-    price_now: "$247",
+    title: "Pro",
+    price_before: null,
+    price_now: "$19",
     is_best_deal: true,
-    btn_link: "https://buy.stripe.com/3csaHZ9NV2BD8A8004",
+    btn_link: "#",
     features: [
       {
         id: 1,
-        text: "NextJS boilerplate",
+        text: "Everything in Basic",
       },
       {
         id: 2,
-        text: "Auth & User Profile",
+        text: "Unlimited bookings",
       },
       {
         id: 3,
-        text: "SEO",
+        text: "Priority support",
       },
       {
         id: 4,
-        text: "Resend emails",
+        text: "Pro dashboard & analytics",
       },
       {
         id: 5,
-        text: "Stripe payments",
+        text: "Calendar sync",
       },
       {
         id: 6,
-        text: "Firestore database",
+        text: "Advanced search filters",
       },
       {
         id: 7,
-        text: "Components & animations",
-      },
-      {
-        id: 8,
-        text: "User Dashboard",
-      },
-      {
-        id: 9,
-        text: "Firebase App Hosting",
-      },
-      {
-        id: 10,
-        text: "Waiting list",
-      },
-      {
-        id: 11,
-        text: "Lifetime updates",
+        text: "Recurring appointments",
       },
     ],
   },
@@ -141,9 +114,11 @@ const PricingCard = ({ item }: any) => {
               }`}
             >
               {item?.price_now}{" "}
-              <span className="text-base font-semibold text-[#01061033] dark:text-[#808389]">
-                / lifetime
-              </span>
+              {item?.is_best_deal && (
+                <span className="text-base font-semibold text-[#01061033] dark:text-[#808389]">
+                  / month
+                </span>
+              )}
             </p>
           </div>
           {item?.features?.map((cardItem: any, index: number) => (
@@ -168,20 +143,11 @@ const PricingCard = ({ item }: any) => {
                 >
                   {cardItem?.text}
                 </p>
-                <p
-                  className={`${
-                    item?.is_best_deal && item?.features?.length - 1 === index
-                      ? "bg-[#1AAB12] rounded-full flex items-center h-fit py-[6px] px-3 font-bold text-sm whitespace-nowrap text-white"
-                      : "hidden"
-                  }`}
-                >
-                  Update 4 days ago
-                </p>
               </div>
             </div>
           ))}
         </div>
-        <a href={item?.btn_link} target="_blank" className="mt-5 mb-3 block">
+        <a href={item?.btn_link} className="mt-5 mb-3 block">
           <IconButton text="Get Started" icon={<RightArrow />} />
         </a>
         <p
@@ -189,9 +155,9 @@ const PricingCard = ({ item }: any) => {
             item?.is_best_deal ? "text-lg" : "text-base"
           }`}
         >
-          Pay once. Forever access.
-          <br />
-          Ship unlimited projects!
+          {item?.is_best_deal
+            ? "Unlimited bookings & priority support"
+            : "Perfect for getting started"}
         </p>
       </div>
       {item?.is_best_deal && (
@@ -221,10 +187,10 @@ const Pricing = () => {
         className="z-0 hidden dark:block"
       />
       <div className="relative z-10 max-w-[1440px] w-full px-4 sm:px-12 py-12">
-        <div id="1" className="max-w-[675px] mx-auto">
+        <div id="pricing" className="max-w-[675px] mx-auto">
           <Heading
-            title="Save Hours of Boring Code, Ship Startup Fast, Start Earning $$$!"
-            desc="Spend 1 hour to run your Micro SaaS startup and start making MONEY NOW!"
+            title="Simple, Transparent Pricing"
+            desc="Start for free. Upgrade when you need more."
             maxWidth={354}
           />
         </div>

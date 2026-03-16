@@ -10,48 +10,44 @@ import {
 } from "@/components/ui/accordion";
 
 const StaticData = {
-  title: "A frequently asked questions",
-  below_title: "Have another question? Contact me on X or by email",
+  title: "Frequently Asked Questions",
+  below_title: "Have a question? Reach out via our support page",
   faqs: [
     {
       id: 1,
-      question: "What do I get?",
-      answer: `1. A NextJS starter with all the boilerplate code you need to launch your SaaS fast: Firebase Auth, Firestore database, Stripe payments, Resend emails, UI components, and more.<br />
-      The repo includes:<br />
-      - TypeScript<br />
-      - Next.js App Router<br />
-      - Firebase App Hosting deployment<br />
-      - User Dashboard<br />
-      2. Documentation to help you set up your app from scratch<br />
-      3. Landing page with pricing, FAQ, and feature sections`,
+      question: "How do I book a professional?",
+      answer:
+        "Simply browse our directory, pick a professional that fits your needs, select an available time slot, and confirm your booking. You'll receive an instant confirmation email with all the details.",
     },
     {
       id: 2,
-      question: "What tech stack inside?",
+      question: "Are professionals vetted?",
       answer:
-        "Next.js, TypeScript, Firebase Auth, Firestore, Firebase App Hosting, shadcn UI, Resend, Stripe",
+        "Yes. Every professional on our platform goes through a verification process that includes identity checks, credential validation, and reference reviews before they can accept bookings.",
     },
     {
       id: 3,
-      question: "Is it a website template? ",
-      answer: `It's more than just a template. You can easily copy and paste website sections, including a pricing section, FAQ, and feature showcase. Additionally, you'll have access to UI components like buttons, modals, and animations. The starter also includes essential tools for running a SaaS business: payment processing, email integration, authentication, and SEO optimization.`,
+      question: "What if I need to cancel?",
+      answer:
+        "You can cancel or reschedule your appointment anytime from your dashboard. Cancellations made more than 24 hours in advance are fully refundable. Late cancellations may be subject to a fee depending on the professional's policy.",
     },
     {
       id: 4,
-      question: "Why choose this boilerplate over others?",
+      question: "How do payments work?",
       answer:
-        "You are buying not components, you purchasing an experience to ship your micro SaaS fast and make fast money with it.",
+        "All payments are processed securely through Stripe. You pay when you book, and the professional receives payment after the service is completed. We never store your card details directly.",
     },
     {
       id: 5,
-      question: "Are there any hidden costs?",
-      answer: "Firebase has a generous free tier (Spark plan). Stripe fees apply to transactions. Resend has a free tier for email.",
+      question: "Can I become a service provider?",
+      answer:
+        "Absolutely! Sign up as a professional, complete your profile with your credentials and services, and start accepting bookings. Our Pro plan gives you access to a full dashboard with analytics and scheduling tools.",
     },
     {
       id: 6,
-      question: "Can I get a refund?",
+      question: "Is my data secure?",
       answer:
-        "After you purchase a product you will get an immediate access to all materials, so no. But rest assure that average time to launch micro SaaS startup is 7 days and start making money.",
+        "Your privacy and security are our top priorities. We use industry-standard encryption, secure authentication, and never share your personal information with third parties without your consent.",
     },
   ],
 };
@@ -67,7 +63,7 @@ const Faq = ({ data, isHomePage }: any) => {
   }, []);
 
   if (!hasMounted) {
-    return null; // Avoid rendering until after the initial mount
+    return null;
   }
 
   return (
@@ -76,8 +72,8 @@ const Faq = ({ data, isHomePage }: any) => {
         {isHomePage && (
           <div className="max-w-[624px] mx-auto mb-16">
             <Heading
-              title="A Frequently Asked Questions"
-              desc="Have another question? Contact me on X or by email"
+              title="Frequently Asked Questions"
+              desc="Have a question? Reach out via our support page"
             />
           </div>
         )}
@@ -93,9 +89,9 @@ const Faq = ({ data, isHomePage }: any) => {
                   {item?.question}
                 </AccordionTrigger>
                 <AccordionContent className="mt-2">
-                  <div className="text-[#010610A6] dark:text-[#808389] font-medium text-base sm:mr-12 mb-4">
-                    <div dangerouslySetInnerHTML={{ __html: item?.answer }} />
-                  </div>
+                  <p className="text-[#010610A6] dark:text-[#808389] font-medium text-base sm:mr-12 mb-4">
+                    {item?.answer}
+                  </p>
                 </AccordionContent>
               </AccordionItem>
             ))}

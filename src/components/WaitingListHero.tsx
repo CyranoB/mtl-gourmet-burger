@@ -4,6 +4,7 @@ import heroBgDark from '@/assets/images/hero-bg2.svg'
 import toolsImageDark from '@/assets/images/tools1.png'
 import toolsImageLight from '@/assets/images/tools2.png'
 import IconButton from '@/components/icon-button'
+import config from '@/config'
 import Image from 'next/image'
 import { useState } from 'react'
 import { Toaster, toast } from 'react-hot-toast'
@@ -34,7 +35,6 @@ const avatars: {
 	},
 ]
 
-// Group of customer avatars
 const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 	return (
 		<div className='flex flex-col sm:flex-row items-start gap-3'>
@@ -52,7 +52,6 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 				))}
 			</div>
 
-			{/* RATING */}
 			<div className='flex flex-col justify-center items-center md:items-start gap-1'>
 				<div className='rating flex'>
 					{[...Array(5)].map((_, i) => (
@@ -73,8 +72,8 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 				</div>
 
 				<div className='text-base font-medium text-[#7B7E83] dark:text-[#808389]'>
-					<span className='text-black1 dark:text-white'>25</span> makers ship
-					faster
+					<span className='text-black1 dark:text-white'>500+</span> happy
+					customers
 				</div>
 			</div>
 		</div>
@@ -91,7 +90,6 @@ const WaitingListHero = () => {
 	}
 
 	const validateEmail = (email: string) => {
-		// Basic email validation regex
 		const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 		return re.test(String(email).toLowerCase())
 	}
@@ -106,26 +104,20 @@ const WaitingListHero = () => {
 			setError('Please enter a valid email address.')
 			return
 		}
-		// console.log("email", email);
 		try {
-			// Make the POST request using fetch
 			const response = await fetch('/api/waiting-list', {
-				method: 'POST', // Specify the request method
+				method: 'POST',
 				headers: {
-					'Content-Type': 'application/json', // Specify the content type
+					'Content-Type': 'application/json',
 				},
-				body: JSON.stringify({ email: email }), // Convert the data object to a JSON string
+				body: JSON.stringify({ email: email }),
 			})
 
-			// Check if the response is not OK (status code outside of the range 200-299)
 			if (!response.ok) {
 				throw new Error('Network response was not ok ' + response.statusText)
 			}
 
-			// Parse the JSON from the response
 			const responseData = await response.json()
-
-			// Handle the response data
 			console.log('Success:', responseData)
 			toast.success('Successfully added to waiting list!')
 			setEmail('')
@@ -159,21 +151,17 @@ const WaitingListHero = () => {
 								className='text-white bg-[#1AAB12] py-1 px-2 rounded-[5px] font-semibold'
 								style={{ lineHeight: 'none' }}
 							>
-								New
+								Coming Soon
 							</span>{' '}
-							MicroSaaS Fast v2 is now availabe 🚀
+							{config.appName} is launching soon
 						</div>
 						<h1 className='text-[42px] leading-[50px] font-bold text-black1 dark:text-white'>
-							Launch Your SaaS <span className=''>Startup </span>
-							<span className='line-through text-[#7B7E83] dark:text-[#4D525A]'>
-								in 3 Month,
-							</span>{' '}
-							1 Day
+							Find & Book Local Pros — Launching Soon
 						</h1>
 						<p className='text-[#7B7E83] dark:text-[#808389] font-inter text-base font-medium my-6'>
-							This NEXT.js boilerplate and SaaS starter kit with pre build
-							modules is all what you need to ship your SaaS, AI tool or a
-							startup in 38 min and start making money FAST
+							Be the first to access our marketplace of vetted local
+							professionals. Browse, book, and pay — all in one place. Join the
+							waiting list to get early access.
 						</p>
 						<form onSubmit={handleSubmit}>
 							<div className='w-full flex flex-col sm:flex-row gap-y-4 gap-x-2'>
@@ -191,8 +179,8 @@ const WaitingListHero = () => {
 							</div>
 						</form>
 						<p className='mt-4 mb-8 text-xs font-semibold text-[#7B7E83] dark:text-[#5A5E66]'>
-							For Developers{'   '}|{'   '}Entrepreneurs{'   '}|{'   '}No-code
-							lovers
+							Homeowners{'   '}|{'   '}Professionals{'   '}|{'   '}Small
+							Businesses
 						</p>
 						<TestimonialsAvatars />
 					</div>
@@ -203,7 +191,6 @@ const WaitingListHero = () => {
 							width={550}
 							height={550}
 							priority={true}
-							// sizes="(max-width: 600px) 450px, 550px"
 							className='object-contain lg:w-[550px] mx-auto block dark:hidden'
 						/>
 						<Image
@@ -212,7 +199,6 @@ const WaitingListHero = () => {
 							width={550}
 							height={550}
 							priority={true}
-							// sizes="(max-width: 600px) 450px, 550px"
 							className='object-contain lg:w-[550px] mx-auto hidden dark:block'
 						/>
 					</div>

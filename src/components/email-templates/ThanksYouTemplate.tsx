@@ -1,5 +1,6 @@
 import React from 'react';
 import { Html, Head, Body, Container, Section, Text, Link, Preview } from '@react-email/components';
+import config from '@/config';
 
 interface EmailTemplateProps {
   email: string;
@@ -65,7 +66,8 @@ const ThankYouTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
           </Text>
           <Section style={{ textAlign: 'center' }}>
             <Link
-              href="http://localhost:3000/dashboard"
+              // TODO: Replace with `https://${config.domainName}/dashboard` for production
+              href={`https://${config.domainName}/dashboard`}
               style={styles.button}
             >
               Get Started

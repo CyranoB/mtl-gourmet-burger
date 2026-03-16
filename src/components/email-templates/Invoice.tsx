@@ -1,4 +1,5 @@
 import React from 'react';
+import config from '@/config';
 
 const InvoiceTemplate = (props: any) => {
     return (
@@ -25,12 +26,11 @@ const InvoiceTemplate = (props: any) => {
                 <div>
                     <h2 className="text-lg font-semibold mb-3">From:</h2>
                     <div className="text-sm text-gray-600 space-y-1">
-                        <p className="font-medium">DB2 Software Ltd</p>
-                        <p>38 Fawkner Way</p>
-                        <p>Stanford In The Vale</p>
-                        <p>Faringdon</p>
-                        <p>United Kingdom</p>
-                        <p>SN7 8FF</p>
+                        {/* TODO: Replace with your business name and address */}
+                        <p className="font-medium">{config.appName}</p>
+                        <p>Your Street Address</p>
+                        <p>City, State ZIP</p>
+                        <p>Country</p>
                     </div>
                 </div>
 
@@ -57,7 +57,7 @@ const InvoiceTemplate = (props: any) => {
                     </thead>
                     <tbody>
                     <tr className="border-b border-gray-200">
-                        <td className="py-4 text-sm text-gray-600">Nextjs code boilerplate</td>
+                        <td className="py-4 text-sm text-gray-600">Service booking</td>
                         <td className="py-4 text-center text-sm text-gray-600">1</td>
                         <td className="py-4 text-right text-sm text-gray-600">{props.price}</td>
                         <td className="py-4 text-right text-sm text-gray-600">{props.price}</td>

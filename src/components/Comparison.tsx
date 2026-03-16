@@ -8,48 +8,43 @@ import VsColImg from "@/assets/images/vs-col.svg";
 const cards = [
   {
     isGreen: false,
-    title: "Software development",
+    title: "The Old Way",
     items: [
       {
-        time: "+ 15 hrs",
-        text: "to code Auth & User Profile",
+        time: "Tedious",
+        text: "Calling around to find available pros",
       },
       {
-        time: "+ 3 hrs",
-        text: "to setup & design Email",
+        time: "Risky",
+        text: "No reviews or verified credentials",
       },
       {
-        time: "+ 8 hrs",
-        text: "to setup Stripe, Payments, Webhooks",
+        time: "Hassle",
+        text: "Cash only, no receipts",
       },
       {
-        time: "+ 4 hrs",
-        text: "adding SEO",
+        time: "Unreliable",
+        text: "No-shows with no accountability",
       },
       {
-        time: "+ 2 hrs",
-        text: "to build a Dashboard",
-      },
-      {
-        time: "+ 2 hrs",
-        text: "DB setup",
+        time: "Slow",
+        text: "Days of phone tag to book",
       },
     ],
-    totalTime: "= 43 hours of PROBLEMS",
+    totalTime: "= Frustration & Wasted Time",
   },
   {
     isGreen: true,
     title: <Logo />,
     items: [
-      { text: "Auth & User Profile" },
-      { text: "Email setup & design" },
-      { text: "Landing Page & UI" },
-      { text: "Stripe, Payments, Webhooks" },
-      { text: "SEO" },
-      { text: "Dashboard" },
-      { text: "Firestore DB" },
+      { text: "Browse detailed pro profiles" },
+      { text: "Read verified reviews & ratings" },
+      { text: "Book appointments online instantly" },
+      { text: "Secure payments with receipts" },
+      { text: "Automatic reminders & confirmations" },
+      { text: "Service guarantee & support" },
     ],
-    totalTime: "= 17 min Setup",
+    totalTime: "= Booked in Minutes",
   },
 ];
 
@@ -103,8 +98,8 @@ const Comparison = () => {
       <div className="max-w-[1440px] w-full px-4 sm:px-12">
         <div className="max-w-[440px] mx-auto mb-12">
           <Heading
-            title="Ship SaaS Fast"
-            desc="No need to write the SaaS wrapper code anymore, just add your idea, script, no-code tool inside and go live now"
+            title="A Better Way to Book Services"
+            desc="Stop wasting time searching for reliable professionals — find, book, and pay in one seamless experience"
           />
         </div>
         <div className="flex gap-8 items-center justify-center flex-col lg:flex-row">

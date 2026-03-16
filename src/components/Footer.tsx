@@ -7,48 +7,41 @@ import Telegram from "@/icons/telegram";
 import Youtube from "@/icons/youtube";
 import footerBg from "@/assets/images/footer-bg1.svg";
 import footerBgDark from "@/assets/images/footer-bg2.svg";
+import config from "@/config";
 
 const nav_links1 = [
   {
-    title: "Demo",
-    link: "/",
+    title: "Features",
+    link: "#features",
   },
   {
     title: "Pricing",
-    link: "/",
+    link: "#pricing",
   },
   {
     title: "Support",
-    link: "#",
-  },
-  {
-    title: "Documentation",
     link: "#",
   },
 ];
 
 const nav_links2 = [
   {
-    title: "Terms of services",
-    link: "https://elegant-nightshade-79e.notion.site/Terms-Services-4335df481a50486ca26c81e699a2fbf1",
+    title: "Terms of Service",
+    link: "/tos",
   },
   {
     title: "Privacy Policy",
-    link: "https://elegant-nightshade-79e.notion.site/Privacy-policy-f2a3142bfb8c4b16b80369c19263c23a",
-  },
-  {
-    title: "Licences",
-    link: "#",
+    link: "/privacy-policy",
   },
 ];
 
 const data = [
   {
-    link: "https://www.google.com",
+    link: "#",
     icon: <Youtube />,
   },
   {
-    link: "https://www.google.com",
+    link: "#",
     icon: <Telegram />,
   },
 ];
@@ -78,10 +71,10 @@ const Footer = () => {
             </Link>
             <div>
               <p className="text-xs text-[#7B7E83] dark:text-[#808389] font-medium">
-                Launch your SaaS in days, not weeks
+                {config.appDescription}
               </p>
               <p className="text-xs text-[#7B7E83] dark:text-[#808389] font-medium">
-                Copyright © 2025 - All rights reserved
+                Copyright © {new Date().getFullYear()} - All rights reserved
               </p>
             </div>
           </div>
@@ -99,13 +92,7 @@ const Footer = () => {
           </div>
           <div className="sm:order-2 xl:order-last">
             <p className="uppercase text-[#86898E] dark:text-[#808389] font-semibold text-base mb-8">
-              MADE BY
-            </p>
-            <p className="text-black1 dark:text-white font-medium text-base mb-6">
-              DennisBabych
-            </p>
-            <p className="text-black1 dark:text-white font-medium text-base mb-6">
-              DesignFast2
+              Connect
             </p>
             <div className="flex items-center gap-4">
               {data.map((item, index) => (

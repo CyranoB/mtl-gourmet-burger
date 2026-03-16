@@ -4,15 +4,8 @@ import Database from "@/icons/database";
 import Email from "@/icons/email";
 import Landing from "@/icons/landing";
 import Licence from "@/icons/licence";
-import Licence2 from "@/icons/licence2";
-import NextJs from "@/icons/next-js";
 import Payment from "@/icons/payment";
-import Resend from "@/icons/resend";
 import Seo from "@/icons/seo";
-import Shadecn from "@/icons/shadecn";
-import Stripe from "@/icons/stripe";
-import Tailwind from "@/icons/tailwind";
-import Typescript from "@/icons/typescript";
 import Ui from "@/icons/ui";
 import Image from "next/image";
 import StopCodingBg from "@/assets/images/stop-coding-bg1.svg";
@@ -40,135 +33,111 @@ const data = [
   {
     icon: <Landing />,
     image: `${LandingImgUrl}`,
-    title: "Landing Page",
-    desc: "Balanced, awesome UI components that are tailored to highlight the VALUE of your service, with a focus on boosting your conversion rate",
+    title: "Browse Pros",
+    desc: "Explore a curated directory of verified professionals in your area, filtered by service type, availability, and ratings",
     features: [
-      "Landing page",
-      "Waitlist",
-      "Dashboard",
-      "8 Value focused UI sections",
+      "Search by category or location",
+      "Filter by rating and availability",
+      "View detailed pro profiles",
+      "Compare services and pricing",
     ],
-    time: "10 HOURS SAVED",
-    technologies: [
-      { icon: <Typescript />, text: "TypeScript" },
-      { icon: <NextJs />, text: "Next.Js" },
-      { icon: <Tailwind />, text: "TailwindCSS" },
-      { icon: <Shadecn />, text: "shadcn/ui" },
-    ],
-  },
-  {
-    icon: <Auth />,
-    image: `${AuthImgUrl}`,
-    title: "Auth & User Profiles",
-    desc: "Fully completed user authentication with email/password and Google sign-in",
-    features: [
-      "Sign up & Sign in pages",
-      "User profile",
-      "Google auth",
-      "Session management",
-      "Server-side auth verification",
-    ],
-    time: "15 HOURS SAVED",
-    technologies: [
-      { icon: <Auth />, text: "Firebase Auth" },
-    ],
-  },
-  {
-    icon: <Email />,
-    image: `${EmailImgUrl}`,
-    title: "Emails",
-    desc: "Welcome your users with beautiful emails",
-    features: [
-      "Send transactional emails",
-      "Email design",
-      "DNS setup to avoid spam folder (DKIM, DMARC, SPF in subdomain)",
-      "Webhook to receive & forward emails",
-    ],
-    time: "3 HOURS SAVED",
-    technologies: [
-      { icon: <Resend />, text: "Resend" },
-    ],
-  },
-  {
-    icon: <Payment />,
-    image: `${PaymentImgUrl}`,
-    title: "Payments",
-    desc: "Start collecting payments (subscriptions and one-time purchases) in 4 minutes",
-    features: [
-      "Checkout sessions",
-      "Webhooks to update the subscriptions",
-      "One time payment & Subscriptions",
-      "Pricing page",
-      "Manage subscription",
-    ],
-    time: "8 HOURS SAVED",
-    technologies: [
-      { icon: <Stripe />, text: "Stripe" },
-    ],
+    time: "SAVE TIME",
   },
   {
     icon: <Seo />,
     image: `${SeoImgUrl}`,
-    title: "SEO",
-    desc: "Everything that you need from SEO are inside. Rank higher on Google with fully completed tech SEO",
+    title: "Book Instantly",
+    desc: "Pick a time that works for you and confirm your appointment in seconds — no more phone tag or waiting for callbacks",
     features: [
-      "Sitemap",
-      "Metatags",
-      "Page speed optimisation",
-      "OpenGraph",
-      "Rich Snippets",
+      "Real-time availability calendar",
+      "Instant booking confirmation",
+      "Reschedule or cancel anytime",
+      "Automatic reminders",
     ],
-    time: "4 HOURS SAVED",
+    time: "ZERO HASSLE",
+  },
+  {
+    icon: <Payment />,
+    image: `${PaymentImgUrl}`,
+    title: "Secure Payments",
+    desc: "Pay safely through the platform with transparent pricing — no hidden fees, no cash needed",
+    features: [
+      "Secure online checkout",
+      "Transparent pricing upfront",
+      "Digital receipts & invoices",
+      "Subscription plans available",
+    ],
+    time: "PEACE OF MIND",
   },
   {
     icon: <Database />,
     image: `${DatabaseImgUrl}`,
-    title: "Cloud Database",
-    desc: "Ideal database setup for your fast launch & future scalability",
+    title: "Reviews & Ratings",
+    desc: "Make informed decisions with honest reviews from real customers who have used the service",
     features: [
-      "Firestore NoSQL database",
-      "Real-time data sync",
-      "Security rules",
-      "Simplified data transactions",
+      "Verified customer reviews",
+      "Star ratings and scores",
+      "Photo reviews",
+      "Response from professionals",
     ],
-    time: "2 HOURS SAVED",
-    technologies: [
-      { icon: <Database />, text: "Firestore" },
+    time: "TRUST & TRANSPARENCY",
+  },
+  {
+    icon: <Auth />,
+    image: `${AuthImgUrl}`,
+    title: "Pro Profiles",
+    desc: "Every professional has a detailed profile with credentials, experience, portfolio, and customer feedback",
+    features: [
+      "Verified credentials & badges",
+      "Service portfolio & gallery",
+      "Customer testimonials",
+      "Response time & booking rate",
     ],
+    time: "VERIFIED QUALITY",
+  },
+  {
+    icon: <Email />,
+    image: `${EmailImgUrl}`,
+    title: "Notifications",
+    desc: "Stay in the loop with timely email and in-app notifications for bookings, reminders, and updates",
+    features: [
+      "Booking confirmations",
+      "Appointment reminders",
+      "Status updates",
+      "Promotional offers",
+    ],
+    time: "STAY INFORMED",
   },
   {
     icon: <Ui />,
     image: `${UiImgUrl}`,
-    title: "UI Design",
-    desc: "Design and UI components that boost your SALES and user attention to your marketing hooks",
+    title: "Smart Scheduling",
+    desc: "Intelligent scheduling that works around your availability and suggests the best times to book",
     features: [
-      "UI Next.js Components",
-      "Built-in TailwindCSS / ShadcnUI",
-      "Customizable theme to match your brand",
+      "AI-powered time suggestions",
+      "Recurring appointment support",
+      "Calendar sync",
+      "Waitlist for popular pros",
     ],
-    time: "2 HOURS SAVED",
-    technologies: [
-      { icon: <Shadecn />, text: "Shadcn/UI" },
-      { icon: <Tailwind />, text: "TailwindCSS" },
-    ],
+    time: "EFFORTLESS PLANNING",
   },
   {
     icon: <Licence />,
     image: `${LicenceImgUrl}`,
-    title: "License & Code Ownership",
-    desc: "Your license is valid forever for unlimited apps. Build as many apps as you want, ship them to production, and use them forever",
-    features: ["Code is yours!", "Build unlimited apps"],
-    time: "ZERO Legal Headaches",
-    technologies: [
-      { icon: <Licence2 />, text: "License" },
+    title: "Service Guarantee",
+    desc: "Every booking is backed by our satisfaction guarantee — if something goes wrong, we make it right",
+    features: [
+      "Satisfaction guarantee",
+      "Dispute resolution support",
     ],
+    time: "RISK FREE",
     isBlue: true,
   },
 ];
 
 const Features = () => {
   return (
-    <div className="relative flex justify-center items-center w-full">
+    <div id="features" className="relative flex justify-center items-center w-full">
       <Image
         src={StopCodingBg}
         alt="background"
@@ -188,8 +157,8 @@ const Features = () => {
       <div className="relative z-10 max-w-[1440px] w-full px-4 sm:px-12 py-12">
         <div className="max-w-[528px] mx-auto mb-24">
           <Heading
-            title="STOP Coding, Start Making MONEY!"
-            desc="This starter kit uses modern tech tools and marketing focused design that give you competitive advantage to move fast and earn $"
+            title="Everything You Need, All in One Place"
+            desc="From finding the right professional to booking and paying — we handle it all so you can focus on what matters"
           />
         </div>
         {data?.map((item, index) => (
@@ -243,20 +212,6 @@ const Features = () => {
               >
                 {item.time}
               </div>
-              {(item as any)?.technologies && (
-                <div className="flex flex-wrap py-2 border border-[#4D525A] rounded-[4px] w-fit">
-                  {(item as any)?.technologies?.map((tech: any, index: number) => (
-                    <div
-                      key={index}
-                      className={`flex items-center gap-2 text-black1 dark:text-white font-xs font-medium px-4 ${
-                        index !== 0 && "border-l border-[#4D525A]"
-                      }`}
-                    >
-                      {tech.icon} {tech.text}
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         ))}
