@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import config from "@/config";
 import { verifyApiAuth } from '@/libs/verify-api-auth';
+import { stripeService } from '@/libs/stripe';
+import { getBaseUrl } from '@/helpers/utils';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2024-06-20',
-});
+const stripe = stripeService.stripe;
 
 export async function POST(req: NextRequest) {
   try {
@@ -29,16 +29,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Product not found' }, { status: 400 });
     }
 
-    // Get base URL
-    let baseUrl = req.headers.get('origin') || req.headers.get('referer');
-    if (!baseUrl || (!baseUrl.startsWith('http://') && !baseUrl.startsWith('https://'))) {
-      baseUrl = process.env.NEXT_PUBLIC_APP_URL ||
-                (config.domainName ? `https://${config.domainName}` : 'https://localhost:3000');
-    }
-    if (!baseUrl.startsWith('http://') && !baseUrl.startsWith('https://')) {
-      baseUrl = `https://${baseUrl}`;
-    }
-    baseUrl = baseUrl.replace(/\/$/, '');
+    const baseUrl = getBaseUrl(req);
 
     const isSub = currentProduct.type === 'subscription'
     const mode = isSub ? 'subscription' : 'payment'

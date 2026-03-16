@@ -7,15 +7,14 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useState } from 'react'
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 import { auth } from '@/libs/firebase'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import { exchangeTokenForSession } from '@/helpers/session'
 
 export default function ProcessingPage() {
-	const { user, loading: authLoading } = useAuth()
-	const pathname = usePathname()
+	const { user } = useAuth()
 	const searchParams = useSearchParams()
-	const queryString = searchParams.toString()
 	const priceId = searchParams.get('priceId')
 
 	const [name, setName] = useState('')
@@ -46,16 +45,18 @@ export default function ProcessingPage() {
 	}, [priceIdFromLocal])
 
 	useEffect(() => {
-		if (!!priceIdFromLocal && !!user) {
-			setTimeout(() => {
-				handleCheckoutProcess(
-					priceIdFromLocal as string,
-					() => {},
-					() => {}
-				)
-			}, 4000)
-		}
-	}, [queryString, user])
+		if (!priceIdFromLocal || !user) return
+
+		const timer = setTimeout(() => {
+			handleCheckoutProcess(
+				priceIdFromLocal as string,
+				() => {},
+				() => {}
+			)
+		}, 4000)
+
+		return () => clearTimeout(timer)
+	}, [priceIdFromLocal, user])
 
 	const handleSignUp = async (e: React.FormEvent) => {
 		e.preventDefault()
@@ -67,12 +68,7 @@ export default function ProcessingPage() {
 			if (name) {
 				await updateProfile(userCredential.user, { displayName: name })
 			}
-			const idToken = await userCredential.user.getIdToken()
-			await fetch('/api/auth/session-login', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ idToken }),
-			})
+			await exchangeTokenForSession(userCredential.user)
 		} catch (err: any) {
 			setError(err.message || 'Failed to create account')
 		} finally {

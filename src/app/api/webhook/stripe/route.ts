@@ -1,8 +1,10 @@
 import { NextResponse, NextRequest } from "next/server";
 import { headers } from "next/headers";
 import Stripe from "stripe";
-import { stripe, webhookSecret } from "@/constants/stripe";
-import { processSubscriptonDelete, processInvoicePaid, processCheckoutSuccessWebhook } from "../../actions";
+import { stripeService } from "@/libs/stripe";
+import { processSubscriptionDelete, processInvoicePaid, processCheckoutSuccessWebhook } from "../../actions";
+
+const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
 export async function POST(req: NextRequest) {
   const textParsedBody = await req.text();
@@ -10,16 +12,18 @@ export async function POST(req: NextRequest) {
   let event: Stripe.Event;
 
   try {
-    event = stripe.webhooks.constructEvent(textParsedBody, signature, webhookSecret);
+    event = stripeService.stripe.webhooks.constructEvent(textParsedBody, signature, webhookSecret);
   } catch (err: any) {
     console.error(`Webhook signature verification failed. ${err.message}`);
     return NextResponse.json({ error: err.message }, { status: 400 });
   }
+
+  const body = JSON.parse(textParsedBody);
+
   try {
     switch (event.type) {
       case "checkout.session.completed": {
-        const body = JSON.parse(textParsedBody);
-        return processCheckoutSuccessWebhook(body, event)
+        return await processCheckoutSuccessWebhook(body, event)
       }
       case "checkout.session.expired": {
         break;
@@ -28,12 +32,11 @@ export async function POST(req: NextRequest) {
         break;
       }
       case "customer.subscription.deleted": {
-        processSubscriptonDelete(event)
+        await processSubscriptionDelete(event)
         break;
       }
       case "invoice.paid": {
-        const body = JSON.parse(textParsedBody);
-        processInvoicePaid(body, event)
+        await processInvoicePaid(body, event)
         break;
       }
       case "invoice.payment_failed":

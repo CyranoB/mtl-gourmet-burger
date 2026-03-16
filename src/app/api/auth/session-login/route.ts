@@ -9,10 +9,7 @@ export async function POST(req: Request) {
 			return NextResponse.json({ error: 'ID token required' }, { status: 400 })
 		}
 
-		// Verify the ID token
-		await adminAuth.verifyIdToken(idToken)
-
-		// Create a session cookie (5 days)
+		// Create a session cookie (5 days) — createSessionCookie verifies the token internally
 		const expiresIn = 60 * 60 * 24 * 5 * 1000 // 5 days in ms
 		const sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn })
 

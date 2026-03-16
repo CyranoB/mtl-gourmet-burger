@@ -2,7 +2,7 @@ import { NextResponse, NextRequest } from "next/server";
 import { stripeService } from "@/libs/stripe";
 import { getSubscriptionByUserId } from "@/libs/firestore";
 import { verifyApiAuth } from "@/libs/verify-api-auth";
-import config from "@/config";
+import { getBaseUrl } from "@/helpers/utils";
 
 export async function POST(req: NextRequest) {
   const decodedToken = await verifyApiAuth(req);
@@ -24,15 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let baseUrl = req.headers.get('origin') || req.headers.get('referer');
-    if (!baseUrl || (!baseUrl.startsWith('http://') && !baseUrl.startsWith('https://'))) {
-      baseUrl = process.env.NEXT_PUBLIC_APP_URL ||
-                (config.domainName ? `https://${config.domainName}` : 'https://localhost:3000');
-    }
-    if (!baseUrl.startsWith('http://') && !baseUrl.startsWith('https://')) {
-      baseUrl = `https://${baseUrl}`;
-    }
-    baseUrl = baseUrl.replace(/\/$/, '');
+    const baseUrl = getBaseUrl(req);
 
     const returnUrl = `${baseUrl}/dashboard`
     const stripePortalUrl = await stripeService.createCustomerPortal(subscription.stripe_customer_id, returnUrl);

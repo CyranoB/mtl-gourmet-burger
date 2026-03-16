@@ -58,5 +58,5 @@ Security rules (`firestore.rules`): subscriptions readable only by owner, no cli
 - TypeScript: `strict: false`, no unused vars enforcement
 - ESLint: relaxed (no-explicit-any off, exhaustive-deps off, img-element off), ignored during builds
 - Dark mode: Tailwind class-based with DaisyUI theme
-- Email: Resend with React Email templates, event-emitter pattern (`src/events/email-events.ts`)
+- Email: Resend with React Email templates (`src/libs/resend.ts`)
 - Protected API route pattern: `const decodedToken = await verifyApiAuth(req); if (!decodedToken) return 401`

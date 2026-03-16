@@ -2,8 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/contexts/AuthContext'
-import { auth } from '@/libs/firebase'
-import { signOut } from 'firebase/auth'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -24,12 +23,6 @@ const ButtonSignin = ({
 		} else {
 			router.push('/sign-in')
 		}
-	}
-
-	const handleSignOut = async () => {
-		await signOut(auth)
-		await fetch('/api/auth/session-logout', { method: 'POST' })
-		router.push('/')
 	}
 
 	if (loading) {

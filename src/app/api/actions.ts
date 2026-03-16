@@ -1,9 +1,8 @@
-"use server"
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import configFile from "@/config";
 import { stripeService } from '@/libs/stripe';
-import emailEvents from "@/events/email-events";
+import { resendService } from '@/libs/resend';
 import { adminAuth } from '@/libs/firebase-admin';
 import {
   getSubscriptionByUserId,
@@ -13,7 +12,7 @@ import {
   updateSubscriptionStatus,
 } from '@/libs/firestore';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: '2024-06-20' });
+const stripe = stripeService.stripe;
 
 export { getSubscriptionByUserId };
 
@@ -119,15 +118,14 @@ export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Eve
     stripe_customer_id: stripeCustomerId,
   });
 
-  emailEvents.emit('sendThanksYouEmail', customerEmail)
+  resendService.sendThanksYouEmail(customerEmail)
 
   return NextResponse.json({}, { status: 200 });
 }
 
-export async function processSubscriptonDelete(event: Stripe.Event) {
+export async function processSubscriptionDelete(event: Stripe.Event) {
   const stripeObject: Stripe.Subscription = event.data.object as Stripe.Subscription;
-  const subscription = await stripe.subscriptions.retrieve(stripeObject.id);
-  const sub = await getSubscriptionByStripeSubId(subscription.id);
+  const sub = await getSubscriptionByStripeSubId(stripeObject.id);
 
   if (sub) {
     await updateSubscriptionStatus(sub.id, 'inactive');

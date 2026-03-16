@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 
 class StripeService {
-  private stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  public stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
     typescript: true,
   });
 
@@ -25,13 +25,6 @@ class StripeService {
     }
   }
 
-  public async getSubscription(subId: string) {
-    return this.stripe.subscriptions.retrieve(subId)
-  }
-
-  public async getCheckoutSession(csId: string) {
-    return this.stripe.checkout.sessions.retrieve(csId)
-  }
 }
 
 export const stripeService = new StripeService()

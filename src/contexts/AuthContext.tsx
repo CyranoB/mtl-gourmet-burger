@@ -16,12 +16,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const [loading, setLoading] = useState(true)
 
 	useEffect(() => {
-		const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-			setUser(firebaseUser)
-			setLoading(false)
+		let previousUid: string | null = null
 
-			if (firebaseUser) {
-				// Exchange ID token for httpOnly session cookie
+		const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+			const currentUid = firebaseUser?.uid ?? null
+
+			// Only exchange token on actual sign-in (not token refreshes)
+			if (firebaseUser && currentUid !== previousUid) {
 				const idToken = await firebaseUser.getIdToken()
 				await fetch('/api/auth/session-login', {
 					method: 'POST',
@@ -29,6 +30,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 					body: JSON.stringify({ idToken }),
 				})
 			}
+
+			previousUid = currentUid
+			setUser(firebaseUser)
+			setLoading(false)
 		})
 
 		return () => unsubscribe()

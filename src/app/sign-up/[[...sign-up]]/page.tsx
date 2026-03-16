@@ -5,6 +5,7 @@ import { createUserWithEmailAndPassword, updateProfile, signInWithPopup, GoogleA
 import { auth } from '@/libs/firebase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { exchangeTokenForSession } from '@/helpers/session'
 
 export default function SignUpPage() {
 	const [name, setName] = useState('')
@@ -24,12 +25,7 @@ export default function SignUpPage() {
 			if (name) {
 				await updateProfile(userCredential.user, { displayName: name })
 			}
-			const idToken = await userCredential.user.getIdToken()
-			await fetch('/api/auth/session-login', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ idToken }),
-			})
+			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
 			setError(err.message || 'Failed to create account')
@@ -45,12 +41,7 @@ export default function SignUpPage() {
 		try {
 			const provider = new GoogleAuthProvider()
 			const userCredential = await signInWithPopup(auth, provider)
-			const idToken = await userCredential.user.getIdToken()
-			await fetch('/api/auth/session-login', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ idToken }),
-			})
+			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
 			setError(err.message || 'Failed to sign up with Google')

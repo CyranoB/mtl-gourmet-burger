@@ -5,6 +5,7 @@ import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 
 import { auth } from '@/libs/firebase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { exchangeTokenForSession } from '@/helpers/session'
 
 export default function SignInPage() {
 	const [email, setEmail] = useState('')
@@ -20,12 +21,7 @@ export default function SignInPage() {
 
 		try {
 			const userCredential = await signInWithEmailAndPassword(auth, email, password)
-			const idToken = await userCredential.user.getIdToken()
-			await fetch('/api/auth/session-login', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ idToken }),
-			})
+			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
 			setError(err.message || 'Failed to sign in')
@@ -41,12 +37,7 @@ export default function SignInPage() {
 		try {
 			const provider = new GoogleAuthProvider()
 			const userCredential = await signInWithPopup(auth, provider)
-			const idToken = await userCredential.user.getIdToken()
-			await fetch('/api/auth/session-login', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ idToken }),
-			})
+			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
 			setError(err.message || 'Failed to sign in with Google')

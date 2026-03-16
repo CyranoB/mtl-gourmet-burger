@@ -56,10 +56,7 @@ export async function getFirstAudience() {
 }
 
 export async function createAudience(data: { resend_id: string; name: string }) {
-	const docRef = await audiencesRef.add({
-		...data,
-		createdAt: new Date(),
-	})
-	const doc = await docRef.get()
-	return { id: doc.id, ...doc.data() }
+	const writeData = { ...data, createdAt: new Date() }
+	const docRef = await audiencesRef.add(writeData)
+	return { id: docRef.id, ...writeData }
 }
