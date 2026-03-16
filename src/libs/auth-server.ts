@@ -2,7 +2,7 @@ import { cookies } from 'next/headers'
 import { adminAuth } from '@/libs/firebase-admin'
 
 export async function getServerUser() {
-	const cookieStore = cookies()
+	const cookieStore = await cookies()
 	const sessionCookie = cookieStore.get('__session')?.value
 
 	if (!sessionCookie) {
