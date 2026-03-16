@@ -1,10 +1,10 @@
 # skeleton-app
 
-A Firebase-native Next.js 14 SaaS boilerplate for service marketplaces and appointment booking platforms. Ships with authentication, payments, email, and a full landing page — ready to customize and deploy.
+A Firebase-native Next.js 15 SaaS boilerplate for service marketplaces and appointment booking platforms. Ships with authentication, payments, email, and a full landing page — ready to customize and deploy.
 
 ## Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 15 (App Router)
 - **Auth**: Firebase Auth (email/password + Google)
 - **Database**: Firestore
 - **Payments**: Stripe (subscriptions + one-time)
@@ -16,7 +16,7 @@ A Firebase-native Next.js 14 SaaS boilerplate for service marketplaces and appoi
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20+
 - Firebase CLI (`npm install -g firebase-tools`)
 - A Firebase project with Auth and Firestore enabled
 - A Stripe account

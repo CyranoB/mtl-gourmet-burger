@@ -16,7 +16,7 @@ Local development requires Firebase emulators running alongside the dev server. 
 
 ## Architecture
 
-Next.js 14 App Router SaaS skeleton using Firebase Auth, Firestore, Stripe, and Resend. Intended as a base for service marketplace / appointment booking platforms.
+Next.js 15 App Router SaaS skeleton using Firebase Auth, Firestore, Stripe, and Resend. Intended as a base for service marketplace / appointment booking platforms.
 
 ### Auth Flow (httpOnly Session Cookies)
 

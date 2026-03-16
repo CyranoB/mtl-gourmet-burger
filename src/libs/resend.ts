@@ -1,3 +1,4 @@
+import React from 'react'
 import ThankYouTemplate from '@/components/email-templates/ThanksYouTemplate'
 import config from '@/config'
 import { getFirstAudience, createAudience } from '@/libs/firestore'
@@ -19,7 +20,7 @@ class ResendService {
 			to: [toMail],
 			replyTo: config.resend.forwardRepliesTo,
 			subject: config.resend.subjects.thankYou,
-			react: ThankYouTemplate({ email: toMail }),
+			react: ThankYouTemplate({ email: toMail }) as React.ReactElement,
 		})
 
 		if (error) {
