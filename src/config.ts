@@ -1,5 +1,4 @@
 import { ConfigProps } from '@/types'
-import themes from 'daisyui/src/theming/themes'
 
 const config: ConfigProps = {
 	appName: 'SkeletonApp',
@@ -54,7 +53,7 @@ const config: ConfigProps = {
 	},
 	colors: {
 		theme: 'light',
-		main: themes['light']['primary'],
+		main: '#006FEE',
 	},
 	resend: {
 		fromAdmin: `Support <hello@website.name>`,
