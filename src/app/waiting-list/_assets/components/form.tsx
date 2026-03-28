@@ -66,12 +66,12 @@ const Form = () => {
         value={email}
         onChange={handleChange}
       />
-      {error && <p className="text-red-500 mt-2 text-start">{error}</p>}
+      {error && <p className="text-error mt-2 text-start text-sm">{error}</p>}
       <Button
         type="submit"
-        className="w-[150px] mt-8 bg-[#006fee] border-none scale-1 hover:scale-[1.05] transition-all duration-300 hover:bg-[#006fee]"
+        className="w-[150px] mt-8 bg-primary border-none scale-1 hover:scale-[1.05] transition-transform duration-300 hover:bg-primary/90"
       >
-        Button
+        Join Waiting List
       </Button>
     </form>
   );

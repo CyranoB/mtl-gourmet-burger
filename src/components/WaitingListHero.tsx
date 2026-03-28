@@ -53,7 +53,7 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 			</div>
 
 			<div className='flex flex-col justify-center items-center md:items-start gap-1'>
-				<div className='rating flex'>
+				<div className='rating flex' aria-hidden='true'>
 					{[...Array(5)].map((_, i) => (
 						<svg
 							xmlns='http://www.w3.org/2000/svg'

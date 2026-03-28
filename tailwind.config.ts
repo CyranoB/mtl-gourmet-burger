@@ -22,6 +22,7 @@ const config = {
           accent: "#E8930C",
         },
         "dark-bg": "#0C0F18",
+        "dark-card": "#1C2030",
         "dark-card-from": "#1A1F2B",
         "dark-card-to": "#0E1219",
         "dark-border": "#2D3348",

@@ -51,7 +51,7 @@ const cards = [
 const ComparisonCard = ({ item }: any) => {
   return (
     <div
-      className={`relative max-w-[350px] w-full pb-8 pt-6 px-4 min-h-[385px] border rounded-[16px] bg-white dark:bg-[#1C2030] h-full scale-1 hover:scale-[1.05] transition-transform duration-300 ${
+      className={`relative max-w-[350px] w-full pb-8 pt-6 px-4 min-h-[385px] border rounded-[16px] bg-white dark:bg-dark-card h-full scale-1 hover:scale-[1.05] transition-transform duration-300 ${
         !item?.isGreen ? "border-error dark:border-error/60" : "border-success dark:border-success/60"
       }`}
     >

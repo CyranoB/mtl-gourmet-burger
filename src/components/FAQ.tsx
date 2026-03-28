@@ -84,7 +84,7 @@ const Faq = ({ data, isHomePage }: any) => {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="shadow-2xl dark:shadow-none border dark:border-dark-border py-2 px-6 rounded-[12px] bg-white dark:bg-gradient-to-r from-dark-card-from to-dark-card-to h-full transition-all duration-300 mb-4"
+                className="shadow-2xl dark:shadow-none border dark:border-dark-border py-2 px-6 rounded-[12px] bg-white dark:bg-gradient-to-r from-dark-card-from to-dark-card-to h-full transition-shadow duration-300 mb-4"
               >
                 <AccordionTrigger className="text-start font-semibold text-xl hover:no-underline">
                   {item?.question}
