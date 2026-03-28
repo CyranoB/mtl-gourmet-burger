@@ -57,7 +57,7 @@ const ThemeSwitch = () => {
 				id='theme-toggle'
 				aria-label='Toggle dark mode'
 				onChange={handleChange}
-				className='appearance-none transition-colors cursor-pointer w-14 h-11 rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-[#B7B8BB] dark:border-dark-border bg-white'
+				className='appearance-none transition-colors cursor-pointer w-14 h-11 rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-secondary dark:border-dark-border bg-white'
 			/>
 			<span className='absolute font-medium text-xs uppercase right-1 text-white' aria-hidden='true'>
 				<Sun />
@@ -65,7 +65,7 @@ const ThemeSwitch = () => {
 			<span className='absolute font-medium text-xs uppercase right-8 text-white' aria-hidden='true'>
 				<Moon />
 			</span>
-			<span className='w-8 h-8 right-[21px] dark:right-[23px] absolute rounded-full transform transition-transform bg-[#0B111B] dark:bg-white' aria-hidden='true' />
+			<span className='w-8 h-8 right-[21px] dark:right-[23px] absolute rounded-full transform transition-transform bg-black1 dark:bg-white' aria-hidden='true' />
 		</label>
 	)
 }
@@ -80,7 +80,7 @@ const MobileNav = () => {
 			</SheetTrigger>
 			<SheetContent className='bg-white dark:bg-black1 px-0 pt-4 border-l-0 w-[85vw] max-w-[320px]'>
 				<SheetHeader>
-					<SheetTitle className='text-black1 dark:text-white text-xl font-bold border-b border-[#b3b3b3] text-left pb-4 pl-4'>
+					<SheetTitle className='text-black1 dark:text-white text-xl font-bold border-b border-secondary text-left pb-4 pl-4'>
 						Menu
 					</SheetTitle>
 				</SheetHeader>

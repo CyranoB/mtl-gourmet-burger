@@ -71,7 +71,7 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 					))}
 				</div>
 
-				<div className='text-base font-medium text-muted dark:text-[#808389]'>
+				<div className='text-base font-medium text-muted dark:text-muted-dark'>
 					<span className='text-black1 dark:text-white'>500+</span> happy
 					customers
 				</div>
@@ -146,9 +146,9 @@ const WaitingListHero = () => {
 			<div className='relative z-10 max-w-[1440px] w-full px-4 sm:px-12 pb-12 mt-40'>
 				<div className='flex justify-between lg:items-center flex-col lg:flex-row gap-8'>
 					<div className='lg:w-[45%] max-w-[529px]'>
-						<div className='text-muted dark:text-white mb-4 px-[5px] py-2 gap-2 text-sm font-medium border border-[#1AAB12] rounded-[10px] w-fit'>
+						<div className='text-muted dark:text-white mb-4 px-[5px] py-2 gap-2 text-sm font-medium border border-success rounded-[10px] w-fit'>
 							<span
-								className='text-white bg-[#1AAB12] py-1 px-2 rounded-[5px] font-semibold'
+								className='text-white bg-success py-1 px-2 rounded-[5px] font-semibold'
 								style={{ lineHeight: 'none' }}
 							>
 								Coming Soon
@@ -158,7 +158,7 @@ const WaitingListHero = () => {
 						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold tracking-tight text-black1 dark:text-white'>
 							Find & Book Local Pros — Launching Soon
 						</h1>
-						<p className='text-muted dark:text-[#808389]text-base font-medium my-6'>
+						<p className='text-muted dark:text-muted-dark text-base font-medium my-6'>
 							Be the first to access our marketplace of vetted local
 							professionals. Browse, book, and pay — all in one place. Join the
 							waiting list to get early access.
@@ -174,14 +174,14 @@ const WaitingListHero = () => {
 									value={email}
 									onChange={handleChange}
 									required
-									className='border border-[#86898E] dark:border-[#5A5E66] w-full py-2 text-[#B7B8BB] dark:text-[#4D525A] placeholder-[#B7B8BB] dark:placeholder-[#4D525A] rounded-[8px] px-3 text-base font-medium bg-transparent'
+									className='border border-muted-light dark:border-muted w-full py-2 text-muted-light dark:text-muted placeholder-muted-light dark:placeholder-muted rounded-[8px] px-3 text-base font-medium bg-transparent'
 								/>
 								<div className='w-fit'>
 									<IconButton text='Join Waiting List' isIcon={true} />
 								</div>
 							</div>
 						</form>
-						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-[#5A5E66]'>
+						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-muted'>
 							Homeowners{'   '}|{'   '}Professionals{'   '}|{'   '}Small
 							Businesses
 						</p>

@@ -102,7 +102,7 @@ const PricingCard = ({ item }: any) => {
           </p>
           <div className="flex items-center justify-start gap-2 my-3">
             {item?.price_before && (
-              <p className="text-[#B7B8BB] dark:text-muted font-semibold pt-2 text-[26px] line-through">
+              <p className="text-secondary dark:text-muted font-semibold pt-2 text-[26px] line-through">
                 {item?.price_before}
               </p>
             )}
@@ -115,7 +115,7 @@ const PricingCard = ({ item }: any) => {
             >
               {item?.price_now}{" "}
               {item?.is_best_deal && (
-                <span className="text-base font-semibold text-[#01061033] dark:text-[#808389]">
+                <span className="text-base font-semibold text-black1/20 dark:text-muted-dark">
                   / month
                 </span>
               )}
@@ -123,7 +123,7 @@ const PricingCard = ({ item }: any) => {
           </div>
           {item?.features?.map((cardItem: any, index: number) => (
             <div key={index} className="flex items-center gap-2 mb-3">
-              <div className="text-[#FD9292] dark:text-[#873135]">
+              <div className="text-error/50 dark:text-error-dark">
                 {cardItem?.not_included ? (
                   <NotInclude />
                 ) : (

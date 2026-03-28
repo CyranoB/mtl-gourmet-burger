@@ -39,17 +39,17 @@ const PriceItem: FC<PriceItemProps> = ({
               }`}
             >
               {item?.price}{" "}
-              <span className="text-base font-semibold text-[#01061033] dark:text-[#808389]">
+              <span className="text-base font-semibold text-black1/20 dark:text-muted-dark">
                 / {isSubscription ? (item as StripePlan).period : "one-time"}
               </span>
             </p>
           </div>
           {item.subtitle && (
-            <p className="text-green-600 font-semibold mb-6">{item.subtitle}</p>
+            <p className="text-success font-semibold mb-6">{item.subtitle}</p>
           )}
           {item?.features?.map((cardItem: any, index: number) => (
             <div key={index} className="flex items-center gap-2 mb-3">
-              <div className="text-[#FD9292] dark:text-[#873135]">
+              <div className="text-error/50 dark:text-error-dark">
                 {cardItem?.disabled ? (
                   <NotInclude />
                 ) : (

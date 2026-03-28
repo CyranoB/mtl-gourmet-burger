@@ -100,14 +100,14 @@ const HeroV2 = () => {
 						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold tracking-tight text-black1 dark:text-white'>
 							Find Local Professionals You Can Trust
 						</h1>
-						<p className='text-muted dark:text-muted-darktext-base font-medium my-6'>
+						<p className='text-muted dark:text-muted-dark text-base font-medium my-6'>
 							Browse verified professionals, read real reviews, book
 							appointments instantly, and pay securely — all in one place.
 						</p>
 						<div className='w-fit'>
 							<IconButton text='Browse Professionals' icon={<RightArrow />} />
 						</div>
-						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-[#5A5E66]'>
+						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-muted'>
 							Vetted Pros · Easy Booking · Secure Payments
 						</p>
 						<TestimonialsAvatars />

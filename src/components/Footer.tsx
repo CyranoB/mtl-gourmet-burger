@@ -101,7 +101,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <div className="shadow-lg bg-white h-11 w-11 flex items-center justify-center rounded-[8px]">
+                  <div className="shadow-lg bg-white dark:bg-dark-card-from dark:shadow-none dark:border dark:border-dark-border h-11 w-11 flex items-center justify-center rounded-[8px]">
                     {item?.icon}
                   </div>
                 </Link>
