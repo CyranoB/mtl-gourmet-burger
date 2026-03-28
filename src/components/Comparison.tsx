@@ -73,14 +73,14 @@ const ComparisonCard = ({ item }: any) => {
                 {cardItem?.time}
               </div>
             )}
-            <p className={`text-black1 dark:text-white font-inter text-sm`}>
+            <p className={`text-black1 dark:text-whitetext-sm`}>
               {cardItem?.text}
             </p>
           </div>
         ))}
       </div>
       <div
-        className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 font-inter w-[250px] text-center font-bold text-base py-2 px-3 rounded-lg ${
+        className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2w-[250px] text-center font-bold text-base py-2 px-3 rounded-lg ${
           item?.isGreen
             ? "bg-success text-white"
             : "bg-error-bg text-error dark:text-white dark:bg-error"

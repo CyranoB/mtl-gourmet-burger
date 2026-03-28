@@ -155,10 +155,10 @@ const WaitingListHero = () => {
 							</span>{' '}
 							{config.appName} is launching soon
 						</div>
-						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold text-black1 dark:text-white'>
+						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold tracking-tight text-black1 dark:text-white'>
 							Find & Book Local Pros — Launching Soon
 						</h1>
-						<p className='text-muted dark:text-[#808389] font-inter text-base font-medium my-6'>
+						<p className='text-muted dark:text-[#808389]text-base font-medium my-6'>
 							Be the first to access our marketplace of vetted local
 							professionals. Browse, book, and pay — all in one place. Join the
 							waiting list to get early access.

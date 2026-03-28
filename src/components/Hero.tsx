@@ -97,10 +97,10 @@ const HeroV2 = () => {
 			<div className='relative z-10 max-w-[1440px] w-full px-4 sm:px-12 pb-12 mt-40'>
 				<div className='flex justify-between lg:items-center flex-col lg:flex-row gap-8'>
 					<div className='lg:w-[45%] max-w-[529px]'>
-						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold text-black1 dark:text-white'>
+						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold tracking-tight text-black1 dark:text-white'>
 							Find Local Professionals You Can Trust
 						</h1>
-						<p className='text-muted dark:text-muted-dark font-inter text-base font-medium my-6'>
+						<p className='text-muted dark:text-muted-darktext-base font-medium my-6'>
 							Browse verified professionals, read real reviews, book
 							appointments instantly, and pay securely — all in one place.
 						</p>

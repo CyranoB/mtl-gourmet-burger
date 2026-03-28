@@ -89,7 +89,7 @@ const Faq = ({ data, isHomePage }: any) => {
                   {item?.question}
                 </AccordionTrigger>
                 <AccordionContent className="mt-2">
-                  <p className="text-[#010610A6] dark:text-muted-dark font-medium text-base sm:mr-12 mb-4">
+                  <p className="text-muted dark:text-muted-dark font-medium text-base sm:mr-12 mb-4">
                     {item?.answer}
                   </p>
                 </AccordionContent>

@@ -85,7 +85,7 @@ export default function ProcessingPage() {
 				<div className='w-full max-w-md'>
 					{!user ? (
 						<div>
-							<h2 className='text-2xl font-bold mb-6 text-black1 dark:text-white'>
+							<h2 className='text-2xl font-semibold mb-6 text-black1 dark:text-white'>
 								Create Account
 							</h2>
 							{error && (

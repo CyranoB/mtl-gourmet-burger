@@ -28,7 +28,7 @@ const PrivacyPolicy = () => {
           </svg>{" "}
           Back
         </Link>
-        <h1 className="text-3xl font-extrabold pb-6 text-white">
+        <h1 className="text-3xl font-bold pb-6 text-white">
           Privacy Policy for {config.appName}
         </h1>
 

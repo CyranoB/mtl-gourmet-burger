@@ -28,7 +28,7 @@ const TOS = () => {
           </svg>
           Back
         </Link>
-        <h1 className="text-3xl font-extrabold pb-6 text-white">
+        <h1 className="text-3xl font-bold pb-6 text-white">
           Terms and Conditions for {config.appName}
         </h1>
 
