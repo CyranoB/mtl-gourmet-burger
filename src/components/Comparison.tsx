@@ -51,8 +51,8 @@ const cards = [
 const ComparisonCard = ({ item }: any) => {
   return (
     <div
-      className={`relative max-w-[350px] w-full pb-8 pt-6 px-4 min-h-[385px] border rounded-[16px] bg-white dark:bg-gradient-to-r from-dark-card-from to-dark-card-to h-full scale-1 hover:scale-[1.05] transition-transform duration-300 ${
-        !item?.isGreen ? "border-error" : "border-success"
+      className={`relative max-w-[350px] w-full pb-8 pt-6 px-4 min-h-[385px] border rounded-[16px] bg-white dark:bg-[#1C2030] h-full scale-1 hover:scale-[1.05] transition-transform duration-300 ${
+        !item?.isGreen ? "border-error dark:border-error/60" : "border-success dark:border-success/60"
       }`}
     >
       <div>
@@ -73,14 +73,14 @@ const ComparisonCard = ({ item }: any) => {
                 {cardItem?.time}
               </div>
             )}
-            <p className={`text-black1 dark:text-whitetext-sm`}>
+            <p className={`text-black1 dark:text-white text-sm`}>
               {cardItem?.text}
             </p>
           </div>
         ))}
       </div>
       <div
-        className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2w-[250px] text-center font-bold text-base py-2 px-3 rounded-lg ${
+        className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-[250px] text-center font-bold text-base py-2 px-3 rounded-lg ${
           item?.isGreen
             ? "bg-success text-white"
             : "bg-error-bg text-error dark:text-white dark:bg-error"
@@ -109,14 +109,14 @@ const Comparison = () => {
             alt="vs"
             width={134}
             height={350}
-            className="h-[350px] hidden lg:block"
+            className="h-[350px] hidden lg:block dark:invert dark:opacity-60"
           />
           <Image
             src={VsColImg}
             alt="vs"
             width={134}
             height={350}
-            className="h-[170px] block lg:hidden mt-4"
+            className="h-[170px] block lg:hidden mt-4 dark:invert dark:opacity-60"
           />
           <ComparisonCard item={cards[1]} />
         </div>
