@@ -14,23 +14,23 @@ const avatars: {
 	src: string
 }[] = [
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3276&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3376&q=80',
 	},
 ]
@@ -71,7 +71,7 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 					))}
 				</div>
 
-				<div className='text-base font-medium text-[#7B7E83] dark:text-[#808389]'>
+				<div className='text-base font-medium text-muted dark:text-[#808389]'>
 					<span className='text-black1 dark:text-white'>500+</span> happy
 					customers
 				</div>
@@ -146,7 +146,7 @@ const WaitingListHero = () => {
 			<div className='relative z-10 max-w-[1440px] w-full px-4 sm:px-12 pb-12 mt-40'>
 				<div className='flex justify-between lg:items-center flex-col lg:flex-row gap-8'>
 					<div className='lg:w-[45%] max-w-[529px]'>
-						<div className='text-[#7B7E83] dark:text-white mb-4 px-[5px] py-2 gap-2 text-sm font-medium border border-[#1AAB12] rounded-[10px] w-fit'>
+						<div className='text-muted dark:text-white mb-4 px-[5px] py-2 gap-2 text-sm font-medium border border-[#1AAB12] rounded-[10px] w-fit'>
 							<span
 								className='text-white bg-[#1AAB12] py-1 px-2 rounded-[5px] font-semibold'
 								style={{ lineHeight: 'none' }}
@@ -155,10 +155,10 @@ const WaitingListHero = () => {
 							</span>{' '}
 							{config.appName} is launching soon
 						</div>
-						<h1 className='text-[42px] leading-[50px] font-bold text-black1 dark:text-white'>
+						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold text-black1 dark:text-white'>
 							Find & Book Local Pros — Launching Soon
 						</h1>
-						<p className='text-[#7B7E83] dark:text-[#808389] font-inter text-base font-medium my-6'>
+						<p className='text-muted dark:text-[#808389] font-inter text-base font-medium my-6'>
 							Be the first to access our marketplace of vetted local
 							professionals. Browse, book, and pay — all in one place. Join the
 							waiting list to get early access.
@@ -166,11 +166,14 @@ const WaitingListHero = () => {
 						<form onSubmit={handleSubmit}>
 							<div className='w-full flex flex-col sm:flex-row gap-y-4 gap-x-2'>
 								<Toaster position='top-center' reverseOrder={false} />
+								<label htmlFor='waitlist-email' className='sr-only'>Email address</label>
 								<input
+									id='waitlist-email'
 									type='email'
 									placeholder='Your Email'
 									value={email}
 									onChange={handleChange}
+									required
 									className='border border-[#86898E] dark:border-[#5A5E66] w-full py-2 text-[#B7B8BB] dark:text-[#4D525A] placeholder-[#B7B8BB] dark:placeholder-[#4D525A] rounded-[8px] px-3 text-base font-medium bg-transparent'
 								/>
 								<div className='w-fit'>
@@ -178,7 +181,7 @@ const WaitingListHero = () => {
 								</div>
 							</div>
 						</form>
-						<p className='mt-4 mb-8 text-xs font-semibold text-[#7B7E83] dark:text-[#5A5E66]'>
+						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-[#5A5E66]'>
 							Homeowners{'   '}|{'   '}Professionals{'   '}|{'   '}Small
 							Businesses
 						</p>

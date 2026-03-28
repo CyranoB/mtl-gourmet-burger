@@ -20,7 +20,7 @@ const CTA = () => {
             provider.
           </p>
 
-          <button className="text-white font-semibold whitespace-nowrap text-sm px-20 py-4 rounded-lg transition-all duration-300 bg-primary">
+          <button className="text-white font-semibold whitespace-nowrap text-sm px-8 md:px-20 py-4 rounded-lg transition-all duration-300 bg-primary">
             Get {config.appName}
           </button>
         </div>

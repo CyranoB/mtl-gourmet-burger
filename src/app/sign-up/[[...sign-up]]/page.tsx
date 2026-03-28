@@ -58,17 +58,18 @@ export default function SignUpPage() {
 				</h1>
 
 				{error && (
-					<div className='bg-red-100 text-red-700 p-3 rounded mb-4 text-sm'>
+					<div role='alert' className='bg-red-100 text-red-700 p-3 rounded mb-4 text-sm'>
 						{error}
 					</div>
 				)}
 
 				<form onSubmit={handleEmailSignUp} className='space-y-4'>
 					<div>
-						<label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
+						<label htmlFor='signup-name' className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
 							Name
 						</label>
 						<input
+							id='signup-name'
 							type='text'
 							value={name}
 							onChange={(e) => setName(e.target.value)}
@@ -76,10 +77,11 @@ export default function SignUpPage() {
 						/>
 					</div>
 					<div>
-						<label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
+						<label htmlFor='signup-email' className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
 							Email
 						</label>
 						<input
+							id='signup-email'
 							type='email'
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
@@ -88,10 +90,11 @@ export default function SignUpPage() {
 						/>
 					</div>
 					<div>
-						<label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
+						<label htmlFor='signup-password' className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
 							Password
 						</label>
 						<input
+							id='signup-password'
 							type='password'
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}

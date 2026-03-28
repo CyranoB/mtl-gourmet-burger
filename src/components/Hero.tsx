@@ -1,4 +1,3 @@
-'use client'
 import heroBg from '@/assets/images/hero-bg1.svg'
 import heroBgDark from '@/assets/images/hero-bg2.svg'
 import toolImg from '@/assets/images/tools1.png'
@@ -12,23 +11,23 @@ const avatars: {
 	src: string
 }[] = [
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3276&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
 	},
 	{
-		alt: 'User',
+		alt: '',
 		src: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3376&q=80',
 	},
 ]
@@ -67,7 +66,7 @@ const TestimonialsAvatars = ({ priority }: { priority?: boolean }) => {
 						</svg>
 					))}
 				</div>
-				<div className='text-base font-medium text-[#7B7E83] dark:text-[#808389]'>
+				<div className='text-base font-medium text-muted dark:text-muted-dark'>
 					<span className='text-black1 dark:text-white'>500+</span> happy
 					customers
 				</div>
@@ -98,17 +97,17 @@ const HeroV2 = () => {
 			<div className='relative z-10 max-w-[1440px] w-full px-4 sm:px-12 pb-12 mt-40'>
 				<div className='flex justify-between lg:items-center flex-col lg:flex-row gap-8'>
 					<div className='lg:w-[45%] max-w-[529px]'>
-						<h1 className='text-[42px] leading-[50px] font-bold text-black1 dark:text-white'>
+						<h1 className='text-2xl sm:text-3xl lg:text-[42px] leading-tight lg:leading-[50px] font-bold text-black1 dark:text-white'>
 							Find Local Professionals You Can Trust
 						</h1>
-						<p className='text-[#7B7E83] dark:text-[#808389] font-inter text-base font-medium my-6'>
+						<p className='text-muted dark:text-muted-dark font-inter text-base font-medium my-6'>
 							Browse verified professionals, read real reviews, book
 							appointments instantly, and pay securely — all in one place.
 						</p>
 						<div className='w-fit'>
 							<IconButton text='Get Started' icon={<RightArrow />} />
 						</div>
-						<p className='mt-4 mb-8 text-xs font-semibold text-[#7B7E83] dark:text-[#5A5E66]'>
+						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-[#5A5E66]'>
 							Vetted Pros · Easy Booking · Secure Payments
 						</p>
 						<TestimonialsAvatars />

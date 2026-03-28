@@ -91,8 +91,8 @@ const pricing_card = [
 const PricingCard = ({ item }: any) => {
   return (
     <div
-      className={`relative min-w-[300px] sm:min-w-[330px] mt-16 w-fit pb-5 pt-10 bg-white dark:bg-gradient-to-r from-[#1E242D] to-[#0B111B] h-full scale-1 hover:scale-[1.05] transition-all duration-300 px-4 min-h-full border rounded-[16px] shadow-lg ${
-        !item?.is_best_deal ? "border-[#2E4666]" : "border-[#1AAB12]"
+      className={`relative w-full max-w-[330px] mt-16 pb-5 pt-10 bg-white dark:bg-gradient-to-r from-dark-card-from to-dark-card-to h-full scale-1 hover:scale-[1.05] transition-transform duration-300 px-4 min-h-full border rounded-[16px] shadow-lg ${
+        !item?.is_best_deal ? "border-muted-border" : "border-success"
       }`}
     >
       <div>
@@ -102,14 +102,14 @@ const PricingCard = ({ item }: any) => {
           </p>
           <div className="flex items-center justify-start gap-2 my-3">
             {item?.price_before && (
-              <p className="text-[#B7B8BB] dark:text-[#4D525A] font-semibold pt-2 text-[26px] line-through">
+              <p className="text-[#B7B8BB] dark:text-muted font-semibold pt-2 text-[26px] line-through">
                 {item?.price_before}
               </p>
             )}
             <p
               className={`text-[42px] font-bold ${
                 item?.is_best_deal
-                  ? "text-[#1AAB12]"
+                  ? "text-success"
                   : "text-black1 dark:text-white"
               }`}
             >
@@ -137,7 +137,7 @@ const PricingCard = ({ item }: any) => {
                 <p
                   className={`font-medium ${
                     cardItem?.not_included
-                      ? "text-[#7B7E83] dark:text-[#4D525A]"
+                      ? "text-muted dark:text-muted"
                       : "text-black1 dark:text-white"
                   } ${item?.is_best_deal ? "text-lg" : "text-base"}`}
                 >
@@ -151,7 +151,7 @@ const PricingCard = ({ item }: any) => {
           <IconButton text="Get Started" icon={<RightArrow />} />
         </a>
         <p
-          className={`text-center text-[#7B7E83] dark:text-[#4D525A] ${
+          className={`text-center text-muted dark:text-muted ${
             item?.is_best_deal ? "text-lg" : "text-base"
           }`}
         >
@@ -161,7 +161,7 @@ const PricingCard = ({ item }: any) => {
         </p>
       </div>
       {item?.is_best_deal && (
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#1AAB12] text-white text-lg font-bold rounded-[8px] px-6 py-3 uppercase">
+        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-success text-white text-lg font-bold rounded-[8px] px-6 py-3 uppercase">
           Best deal
         </div>
       )}

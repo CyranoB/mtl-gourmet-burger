@@ -1,3 +1,5 @@
+"use client";
+
 import { ScrollToSection } from "@/utils/scroll-to-section";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -39,20 +41,20 @@ const NavLinks = ({ nav_links, isFooter = false }: PropsTypes) => {
     >
       {nav_links?.map((item: NavLink, index: number) =>
         item.link.startsWith("#") ? (
-          <p
+          <button
             key={index}
-            className={`text-black1 dark:text-white cursor-pointer hover:text-primary dark:hover:text-primary transition-colors duration-300 ease-in-out ${
+            className={`text-black1 dark:text-white cursor-pointer hover:text-primary dark:hover:text-primary transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded ${
               !isFooter
                 ? "text-center flex items-center font-semibold text-lg gap-2"
-                : "font-medium"
+                : "font-medium text-left"
             }`}
             style={{
               lineHeight: "normal",
             }}
             onClick={() => handleNavigate(item)}
           >
-            <span>{item?.icon}</span> {item?.title}
-          </p>
+            <span aria-hidden="true">{item?.icon}</span> {item?.title}
+          </button>
         ) : (
           <Link
             key={index}

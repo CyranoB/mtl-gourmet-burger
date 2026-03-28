@@ -8,7 +8,7 @@ import { ReactNode } from 'react'
 import '@/assets/styles/globals.scss'
 import { Header } from '@/layout'
 
-const font = Inter({ subsets: ['latin'] })
+const font = Inter({ subsets: ['latin'], display: 'swap' })
 
 export const viewport: Viewport = {
 	themeColor: '#000000',

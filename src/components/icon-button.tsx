@@ -10,7 +10,7 @@ const IconButton = ({
   return (
     <button
       type={isSubmit ? "submit" : "button"}
-      className={`text-white font-semibold whitespace-nowrap text-sm px-6 py-4 rounded-lg w-full scale-1 hover:scale-[1.05] transition-all duration-300 bg-primary`}
+      className={`text-white font-semibold whitespace-nowrap text-sm px-6 py-4 rounded-lg w-full scale-1 hover:scale-[1.05] transition-transform duration-300 bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       disabled={isLoading}
     >
       {!isLoading ? (

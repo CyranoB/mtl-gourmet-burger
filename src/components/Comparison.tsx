@@ -51,8 +51,8 @@ const cards = [
 const ComparisonCard = ({ item }: any) => {
   return (
     <div
-      className={`relative max-w-[350px] w-full pb-8 pt-6 px-4 min-h-[385px] border rounded-[16px] bg-white dark:bg-gradient-to-r from-[#1E242D] to-[#0B111B] h-full scale-1 hover:scale-[1.05] transition-all duration-300 ${
-        !item?.isGreen ? "border-[#EA2222]" : "border-[#1AAB12]"
+      className={`relative max-w-[350px] w-full pb-8 pt-6 px-4 min-h-[385px] border rounded-[16px] bg-white dark:bg-gradient-to-r from-dark-card-from to-dark-card-to h-full scale-1 hover:scale-[1.05] transition-transform duration-300 ${
+        !item?.isGreen ? "border-error" : "border-success"
       }`}
     >
       <div>
@@ -69,7 +69,7 @@ const ComparisonCard = ({ item }: any) => {
                 <Tick width={20} height={20} />
               </div>
             ) : (
-              <div className="text-[#EA2222] dark:text-white text-sm bg-[#FDE9E9] whitespace-nowrap dark:bg-[#EA2222] px-[6px] py-1 rounded-[5px]">
+              <div className="text-error dark:text-white text-sm bg-error-bg whitespace-nowrap dark:bg-error px-[6px] py-1 rounded-[5px]">
                 {cardItem?.time}
               </div>
             )}
@@ -82,8 +82,8 @@ const ComparisonCard = ({ item }: any) => {
       <div
         className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 font-inter w-[250px] text-center font-bold text-base py-2 px-3 rounded-lg ${
           item?.isGreen
-            ? "bg-[#1AAB12] text-white"
-            : "bg-[#FDE9E9] text-[#EA2222] dark:text-white dark:bg-[#EA2222]"
+            ? "bg-success text-white"
+            : "bg-error-bg text-error dark:text-white dark:bg-error"
         }`}
       >
         {item?.totalTime}

@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import Logo from "@/components/logo";
 import Link from "next/link";
@@ -70,28 +69,28 @@ const Footer = () => {
               <Logo />
             </Link>
             <div>
-              <p className="text-xs text-[#7B7E83] dark:text-[#808389] font-medium">
+              <p className="text-xs text-muted dark:text-muted-dark font-medium">
                 {config.appDescription}
               </p>
-              <p className="text-xs text-[#7B7E83] dark:text-[#808389] font-medium">
+              <p className="text-xs text-muted dark:text-muted-dark font-medium">
                 Copyright © {new Date().getFullYear()} - All rights reserved
               </p>
             </div>
           </div>
           <div className="sm:order-3 xl:order-2">
-            <p className="uppercase text-[#86898E] dark:text-[#808389] font-semibold text-base mb-8">
+            <p className="uppercase text-muted-light dark:text-muted-dark font-semibold text-base mb-8">
               Links
             </p>
             <NavLinks nav_links={nav_links1} isFooter={true} />
           </div>
           <div className="sm:order-last xl:order-3">
-            <p className="uppercase text-[#86898E] dark:text-[#808389] font-semibold text-base mb-8">
+            <p className="uppercase text-muted-light dark:text-muted-dark font-semibold text-base mb-8">
               Legal
             </p>
             <NavLinks nav_links={nav_links2} isFooter={true} />
           </div>
           <div className="sm:order-2 xl:order-last">
-            <p className="uppercase text-[#86898E] dark:text-[#808389] font-semibold text-base mb-8">
+            <p className="uppercase text-muted-light dark:text-muted-dark font-semibold text-base mb-8">
               Connect
             </p>
             <div className="flex items-center gap-4">
@@ -102,7 +101,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <div className="shadow-lg bg-white h-[32px] flex items-center justify-center px-3 rounded-[8px]">
+                  <div className="shadow-lg bg-white h-11 w-11 flex items-center justify-center rounded-[8px]">
                     {item?.icon}
                   </div>
                 </Link>

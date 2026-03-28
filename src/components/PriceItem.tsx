@@ -22,8 +22,8 @@ const PriceItem: FC<PriceItemProps> = ({
 
   return (
     <div
-      className={`relative min-w-[300px] lg:min-w-[330px] w-fit pb-6 pt-10 bg-white dark:bg-gradient-to-r from-[#1E242D] to-[#0B111B] scale-1 hover:scale-[1.05] transition-all duration-300 px-4 border rounded-[16px] shadow-lg ${
-        !item?.isBest ? "border-[#2E4666]" : "border-[#1AAB12]"
+      className={`relative w-full max-w-[330px] pb-6 pt-10 bg-white dark:bg-gradient-to-r from-dark-card-from to-dark-card-to scale-1 hover:scale-[1.05] transition-transform duration-300 px-4 border rounded-[16px] shadow-lg ${
+        !item?.isBest ? "border-muted-border" : "border-success"
       }`}
     >
       <div>
@@ -35,7 +35,7 @@ const PriceItem: FC<PriceItemProps> = ({
           <div className="flex items-center justify-start gap-2 my-3">
             <p
               className={`text-[42px] font-bold ${
-                item?.isBest ? "text-[#1AAB12]" : "text-black1 dark:text-white"
+                item?.isBest ? "text-success" : "text-black1 dark:text-white"
               }`}
             >
               {item?.price}{" "}
@@ -63,7 +63,7 @@ const PriceItem: FC<PriceItemProps> = ({
                 <p
                   className={`font-medium ${
                     cardItem?.disabled
-                      ? "text-[#7B7E83] dark:text-[#4D525A]"
+                      ? "text-muted dark:text-muted"
                       : "text-black1 dark:text-white"
                   } ${item?.isBest ? "text-lg" : "text-base"}`}
                 >
@@ -72,7 +72,7 @@ const PriceItem: FC<PriceItemProps> = ({
                 <p
                   className={`${
                     item?.isBest && item?.features?.length - 1 === index
-                      ? "bg-[#1AAB12] rounded-full flex items-center h-fit py-[6px] px-3 font-bold text-sm whitespace-nowrap text-white"
+                      ? "bg-success rounded-full flex items-center h-fit py-[6px] px-3 font-bold text-sm whitespace-nowrap text-white"
                       : "hidden"
                   }`}
                 >
@@ -86,7 +86,7 @@ const PriceItem: FC<PriceItemProps> = ({
           {isLink ? (
             <Link
               href={`/processing-page?priceId=${item.priceId}`}
-              className="text-white font-semibold whitespace-nowrap text-sm px-6 py-4 rounded-lg w-full scale-1 hover:scale-[1.05] transition-all duration-300 bg-primary"
+              className="text-white font-semibold whitespace-nowrap text-sm px-6 py-4 rounded-lg w-full scale-1 hover:scale-[1.05] transition-transform duration-300 bg-primary"
             >
               {item.linkTitle}
             </Link>
@@ -95,7 +95,7 @@ const PriceItem: FC<PriceItemProps> = ({
           )}
         </div>
         <p
-          className={`text-center text-[#7B7E83] dark:text-[#4D525A] ${
+          className={`text-center text-muted dark:text-muted ${
             item?.isBest ? "text-lg" : "text-base"
           }`}
         >
@@ -105,7 +105,7 @@ const PriceItem: FC<PriceItemProps> = ({
         </p>
       </div>
       {item?.isBest && (
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#1AAB12] text-white text-lg font-bold rounded-[8px] px-6 py-3 uppercase">
+        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-success text-white text-lg font-bold rounded-[8px] px-6 py-3 uppercase">
           Best deal
         </div>
       )}

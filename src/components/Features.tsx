@@ -175,25 +175,26 @@ const Features = () => {
               alt={item.title}
               width={590}
               height={315}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="rounded-[16px] lg:w-[50%]"
             />
             <div className="lg:w-[45%]">
               <div className="flex gap-2">
-                <div className="text-[#1364FF] dark:text-white mt-2">
+                <div className="text-accent dark:text-white mt-2">
                   {item.icon}
                 </div>
-                <div className="text-[32px] font-bold text-black1 dark:text-white">
+                <div className="text-2xl lg:text-[32px] font-bold text-black1 dark:text-white">
                   {item.title}
                 </div>
               </div>
-              <p className="text-lg font-medium text-[#7B7E83] dark:text-[#808389] my-4">
+              <p className="text-lg font-medium text-muted dark:text-muted-dark my-4">
                 {item.desc}
               </p>
               <ul
                 className={`list-disc ml-4 mb-6 ${
                   (item as any)?.isBlue
-                    ? "marker:text-[#1364FF] "
-                    : "marker:text-[#1AAB12]"
+                    ? "marker:text-accent "
+                    : "marker:text-success"
                 }`}
               >
                 {item.features.map((feature, index) => (
@@ -207,7 +208,7 @@ const Features = () => {
               </ul>
               <div
                 className={`text-white mb-4 text-sm font-semibold w-fit rounded-[6px] px-3 py-[6px] ${
-                  (item as any)?.isBlue ? "bg-[#1364FF] " : "bg-[#1AAB12]"
+                  (item as any)?.isBlue ? "bg-accent " : "bg-success"
                 }`}
               >
                 {item.time}

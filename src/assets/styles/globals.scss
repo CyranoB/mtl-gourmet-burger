@@ -2,13 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-// .lucide {
-//     stroke: white;
-//     fill: white;
-//     width: 24px;
-//     height: 24px;
-// }
-
 ::-webkit-scrollbar {
 	width: 0px;
 }
@@ -66,14 +59,4 @@
 .close-div button {
 	color: #fff;
 	display: none;
-}
-
-.glass {
-	background: #121a32;
-	background: linear-gradient(
-		155deg,
-		rgba(5, 0, 107, 0) 0%,
-		rgba(0, 50, 69, 0.18) 57%,
-		rgba(0, 30, 54, 0.24) 100%
-	);
 }
