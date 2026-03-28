@@ -131,7 +131,7 @@ const data = [
       "Dispute resolution support",
     ],
     time: "RISK FREE",
-    isBlue: true,
+    isAccent: true,
   },
 ];
 
@@ -192,7 +192,7 @@ const Features = () => {
               </p>
               <ul
                 className={`list-disc ml-4 mb-6 ${
-                  (item as any)?.isBlue
+                  (item as any)?.isAccent
                     ? "marker:text-accent "
                     : "marker:text-success"
                 }`}
@@ -208,7 +208,7 @@ const Features = () => {
               </ul>
               <div
                 className={`text-white mb-4 text-sm font-semibold w-fit rounded-[6px] px-3 py-[6px] ${
-                  (item as any)?.isBlue ? "bg-accent " : "bg-success"
+                  (item as any)?.isAccent ? "bg-accent " : "bg-success"
                 }`}
               >
                 {item.time}

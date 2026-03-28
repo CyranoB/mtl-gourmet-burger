@@ -1,18 +1,37 @@
 'use client'
 
 import { useState } from 'react'
-import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth'
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail } from 'firebase/auth'
 import { auth } from '@/libs/firebase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { exchangeTokenForSession } from '@/helpers/session'
+import { getAuthErrorMessage } from '@/helpers/auth-errors'
 
 export default function SignInPage() {
 	const [email, setEmail] = useState('')
 	const [password, setPassword] = useState('')
 	const [error, setError] = useState('')
 	const [loading, setLoading] = useState(false)
+	const [resetSent, setResetSent] = useState(false)
 	const router = useRouter()
+
+	const handleForgotPassword = async () => {
+		if (!email) {
+			setError('Please enter your email address first.')
+			return
+		}
+		setLoading(true)
+		setError('')
+		try {
+			await sendPasswordResetEmail(auth, email)
+			setResetSent(true)
+		} catch (err: any) {
+			setError(getAuthErrorMessage(err))
+		} finally {
+			setLoading(false)
+		}
+	}
 
 	const handleEmailSignIn = async (e: React.FormEvent) => {
 		e.preventDefault()
@@ -24,7 +43,7 @@ export default function SignInPage() {
 			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
-			setError(err.message || 'Failed to sign in')
+			setError(getAuthErrorMessage(err))
 		} finally {
 			setLoading(false)
 		}
@@ -40,7 +59,7 @@ export default function SignInPage() {
 			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
-			setError(err.message || 'Failed to sign in with Google')
+			setError(getAuthErrorMessage(err))
 		} finally {
 			setLoading(false)
 		}
@@ -56,6 +75,12 @@ export default function SignInPage() {
 				{error && (
 					<div role='alert' className='bg-red-100 text-red-700 p-3 rounded mb-4 text-sm'>
 						{error}
+					</div>
+				)}
+
+				{resetSent && (
+					<div role='status' className='bg-green-100 text-green-700 p-3 rounded mb-4 text-sm'>
+						Password reset email sent. Check your inbox.
 					</div>
 				)}
 
@@ -86,10 +111,19 @@ export default function SignInPage() {
 							required
 						/>
 					</div>
+					<div className='flex justify-end'>
+						<button
+							type='button'
+							onClick={handleForgotPassword}
+							className='text-sm text-primary font-medium hover:underline'
+						>
+							Forgot password?
+						</button>
+					</div>
 					<button
 						type='submit'
 						disabled={loading}
-						className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50'
+						className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:scale-[1.02] transition-transform duration-300 disabled:opacity-50'
 					>
 						{loading ? 'Signing in...' : 'Sign In'}
 					</button>

@@ -41,7 +41,7 @@ const ThemeSwitch = () => {
 		setTheme('system')
 	}, [])
 
-	const handleChnage = (e: any) => {
+	const handleChange = (e: any) => {
 		const isDark = e.target.checked
 		if (isDark) {
 			setTheme('dark')
@@ -56,7 +56,7 @@ const ThemeSwitch = () => {
 				type='checkbox'
 				id='theme-toggle'
 				aria-label='Toggle dark mode'
-				onChange={handleChnage}
+				onChange={handleChange}
 				className='appearance-none transition-colors cursor-pointer w-14 h-11 rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-[#B7B8BB] dark:border-dark-border bg-white'
 			/>
 			<span className='absolute font-medium text-xs uppercase right-1 text-white' aria-hidden='true'>
@@ -97,7 +97,7 @@ const MobileNav = () => {
 					className='mb-8 mx-auto w-fit block'
 					type='button'
 				>
-					<IconButton text='Get Started' icon={<RightArrow />} isSubmit={false} />
+					<IconButton text='Browse Professionals' icon={<RightArrow />} isSubmit={false} />
 				</button>
 			</SheetContent>
 		</Sheet>

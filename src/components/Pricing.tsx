@@ -148,7 +148,7 @@ const PricingCard = ({ item }: any) => {
           ))}
         </div>
         <a href={item?.btn_link} className="mt-5 mb-3 block">
-          <IconButton text="Get Started" icon={<RightArrow />} />
+          <IconButton text={item?.is_best_deal ? "Subscribe — $19/mo" : "Start Free"} icon={<RightArrow />} />
         </a>
         <p
           className={`text-center text-muted dark:text-muted ${

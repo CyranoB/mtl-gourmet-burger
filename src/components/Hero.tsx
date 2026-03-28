@@ -105,7 +105,7 @@ const HeroV2 = () => {
 							appointments instantly, and pay securely — all in one place.
 						</p>
 						<div className='w-fit'>
-							<IconButton text='Get Started' icon={<RightArrow />} />
+							<IconButton text='Browse Professionals' icon={<RightArrow />} />
 						</div>
 						<p className='mt-4 mb-8 text-xs font-semibold text-muted dark:text-[#5A5E66]'>
 							Vetted Pros · Easy Booking · Secure Payments

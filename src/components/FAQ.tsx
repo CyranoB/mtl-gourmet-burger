@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Heading from "@/components/heading";
+import config from "@/config";
 import {
   Accordion,
   AccordionContent,
@@ -73,7 +74,7 @@ const Faq = ({ data, isHomePage }: any) => {
           <div className="max-w-[624px] mx-auto mb-16">
             <Heading
               title="Frequently Asked Questions"
-              desc="Have a question? Reach out via our support page"
+              desc={`Have a question? Email us at ${config.resend.supportEmail}`}
             />
           </div>
         )}

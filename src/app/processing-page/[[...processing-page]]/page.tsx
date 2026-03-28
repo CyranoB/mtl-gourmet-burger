@@ -121,7 +121,7 @@ export default function ProcessingPage() {
 								<button
 									type='submit'
 									disabled={signUpLoading}
-									className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50'
+									className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:scale-[1.02] transition-transform duration-300 disabled:opacity-50'
 								>
 									{signUpLoading ? 'Creating account...' : 'Sign Up'}
 								</button>

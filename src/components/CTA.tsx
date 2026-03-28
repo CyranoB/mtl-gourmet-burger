@@ -1,28 +1,26 @@
-import Image from "next/image";
-import config from "@/config";
+import Link from "next/link";
 
 const CTA = () => {
   return (
-    <section className="relative hero overflow-hidden min-h-screen pt-32">
-      <Image
-        src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80"
-        alt="Background"
-        className="object-cover w-full"
-        fill
-      />
-      <div className="absolute top-0 right-0 bottom-0 left-0 hero-overlay dark:bg-gray-500 bg-white dark:bg-opacity-70 bg-opacity-50 text-center p-8 flex items-center justify-center">
-        <div className="flex flex-col items-center max-w-xl p-8 md:p-0">
-          <h2 className="font-bold text-3xl md:text-5xl tracking-tight mb-8 md:mb-12">
-            Ready to Book Your First Pro?
+    <section className="flex justify-center items-center w-full bg-primary dark:bg-primary/90 py-20 md:py-28">
+      <div className="max-w-[1440px] w-full px-4 sm:px-12">
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
+          <h2 className="font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight mb-6 text-white">
+            Find your first pro in under 2 minutes
           </h2>
-          <p className="text-lg opacity-80 mb-12 md:mb-16">
-            Join thousands of happy customers who found their perfect service
-            provider.
+          <p className="text-base md:text-lg text-white/80 mb-10 max-w-lg">
+            Browse verified professionals, book an appointment, and pay
+            securely — all without leaving the platform.
           </p>
-
-          <button className="text-white font-semibold whitespace-nowrap text-sm px-8 md:px-20 py-4 rounded-lg transition-all duration-300 bg-primary">
-            Get {config.appName}
-          </button>
+          <Link
+            href="/sign-up"
+            className="text-primary dark:text-white font-semibold whitespace-nowrap text-sm px-8 md:px-12 py-4 rounded-lg bg-white dark:bg-white/10 dark:border dark:border-white/20 hover:scale-[1.05] transition-transform duration-300"
+          >
+            Create Free Account
+          </Link>
+          <p className="text-white/60 text-xs mt-4">
+            No credit card required
+          </p>
         </div>
       </div>
     </section>

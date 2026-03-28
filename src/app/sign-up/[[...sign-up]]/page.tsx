@@ -6,6 +6,7 @@ import { auth } from '@/libs/firebase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { exchangeTokenForSession } from '@/helpers/session'
+import { getAuthErrorMessage } from '@/helpers/auth-errors'
 
 export default function SignUpPage() {
 	const [name, setName] = useState('')
@@ -28,7 +29,7 @@ export default function SignUpPage() {
 			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
-			setError(err.message || 'Failed to create account')
+			setError(getAuthErrorMessage(err))
 		} finally {
 			setLoading(false)
 		}
@@ -44,7 +45,7 @@ export default function SignUpPage() {
 			await exchangeTokenForSession(userCredential.user)
 			router.push('/dashboard')
 		} catch (err: any) {
-			setError(err.message || 'Failed to sign up with Google')
+			setError(getAuthErrorMessage(err))
 		} finally {
 			setLoading(false)
 		}
@@ -106,7 +107,7 @@ export default function SignUpPage() {
 					<button
 						type='submit'
 						disabled={loading}
-						className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50'
+						className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:scale-[1.02] transition-transform duration-300 disabled:opacity-50'
 					>
 						{loading ? 'Creating account...' : 'Sign Up'}
 					</button>

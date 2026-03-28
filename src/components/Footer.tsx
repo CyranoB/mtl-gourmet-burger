@@ -19,7 +19,7 @@ const nav_links1 = [
   },
   {
     title: "Support",
-    link: "#",
+    link: `mailto:${config.resend.supportEmail}`,
   },
 ];
 
