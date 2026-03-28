@@ -94,7 +94,7 @@ const ComparisonCard = ({ item }: any) => {
 
 const Comparison = () => {
   return (
-    <div className="flex justify-center items-center w-full bg-white dark:bg-[#010814] pt-12 pb-24">
+    <div className="flex justify-center items-center w-full bg-warm-50 dark:bg-dark-bg pt-12 pb-24">
       <div className="max-w-[1440px] w-full px-4 sm:px-12">
         <div className="max-w-[440px] mx-auto mb-12">
           <Heading

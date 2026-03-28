@@ -23,11 +23,11 @@ export default async function Dashboard() {
 			<h1 className='text-3xl font-bold text-black1 dark:text-white mb-6'>
 				Dashboard
 			</h1>
-			<div className='bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6'>
+			<div className='bg-white dark:bg-dark-card-from rounded-lg shadow p-6 mb-6'>
 				<h2 className='text-xl font-semibold text-black1 dark:text-white mb-2'>
 					Subscription Status
 				</h2>
-				<p className='text-green-600 font-medium'>
+				<p className='text-success font-medium'>
 					Active — {sub?.sub_type || 'Standard'}
 				</p>
 			</div>

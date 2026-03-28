@@ -86,7 +86,7 @@ export default function SignInPage() {
 
 				<form onSubmit={handleEmailSignIn} className='space-y-4'>
 					<div>
-						<label htmlFor='signin-email' className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
+						<label htmlFor='signin-email' className='block text-sm font-medium text-muted dark:text-muted-dark mb-1'>
 							Email
 						</label>
 						<input
@@ -94,12 +94,12 @@ export default function SignInPage() {
 							type='email'
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
-							className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-black1 dark:text-white'
+							className='w-full px-4 py-3 border border-warm-200 dark:border-dark-border rounded-lg bg-white dark:bg-dark-card-from text-black1 dark:text-white'
 							required
 						/>
 					</div>
 					<div>
-						<label htmlFor='signin-password' className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
+						<label htmlFor='signin-password' className='block text-sm font-medium text-muted dark:text-muted-dark mb-1'>
 							Password
 						</label>
 						<input
@@ -107,7 +107,7 @@ export default function SignInPage() {
 							type='password'
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
-							className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-black1 dark:text-white'
+							className='w-full px-4 py-3 border border-warm-200 dark:border-dark-border rounded-lg bg-white dark:bg-dark-card-from text-black1 dark:text-white'
 							required
 						/>
 					</div>
@@ -130,20 +130,20 @@ export default function SignInPage() {
 				</form>
 
 				<div className='my-6 flex items-center'>
-					<div className='flex-1 border-t border-gray-300 dark:border-gray-600' />
-					<span className='px-4 text-sm text-gray-500'>or</span>
-					<div className='flex-1 border-t border-gray-300 dark:border-gray-600' />
+					<div className='flex-1 border-t border-warm-200 dark:border-dark-border' />
+					<span className='px-4 text-sm text-muted'>or</span>
+					<div className='flex-1 border-t border-warm-200 dark:border-dark-border' />
 				</div>
 
 				<button
 					onClick={handleGoogleSignIn}
 					disabled={loading}
-					className='w-full border border-gray-300 dark:border-gray-600 text-black1 dark:text-white py-3 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition disabled:opacity-50'
+					className='w-full border border-warm-200 dark:border-dark-border text-black1 dark:text-white py-3 rounded-lg font-semibold hover:bg-warm-50 dark:hover:bg-dark-card-from transition disabled:opacity-50'
 				>
 					Continue with Google
 				</button>
 
-				<p className='text-center mt-6 text-sm text-gray-600 dark:text-gray-400'>
+				<p className='text-center mt-6 text-sm text-muted dark:text-muted-dark'>
 					Don&apos;t have an account?{' '}
 					<Link href='/sign-up' className='text-primary font-semibold'>
 						Sign up

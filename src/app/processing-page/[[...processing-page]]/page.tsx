@@ -99,14 +99,14 @@ export default function ProcessingPage() {
 									placeholder='Name'
 									value={name}
 									onChange={(e) => setName(e.target.value)}
-									className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-black1 dark:text-white'
+									className='w-full px-4 py-3 border border-warm-200 dark:border-dark-border rounded-lg bg-white dark:bg-dark-card-from text-black1 dark:text-white'
 								/>
 								<input
 									type='email'
 									placeholder='Email'
 									value={email}
 									onChange={(e) => setEmail(e.target.value)}
-									className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-black1 dark:text-white'
+									className='w-full px-4 py-3 border border-warm-200 dark:border-dark-border rounded-lg bg-white dark:bg-dark-card-from text-black1 dark:text-white'
 									required
 								/>
 								<input
@@ -114,7 +114,7 @@ export default function ProcessingPage() {
 									placeholder='Password'
 									value={password}
 									onChange={(e) => setPassword(e.target.value)}
-									className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-black1 dark:text-white'
+									className='w-full px-4 py-3 border border-warm-200 dark:border-dark-border rounded-lg bg-white dark:bg-dark-card-from text-black1 dark:text-white'
 									required
 									minLength={6}
 								/>
@@ -126,7 +126,7 @@ export default function ProcessingPage() {
 									{signUpLoading ? 'Creating account...' : 'Sign Up'}
 								</button>
 							</form>
-							<p className='text-center mt-4 text-sm text-gray-600 dark:text-gray-400'>
+							<p className='text-center mt-4 text-sm text-muted dark:text-muted-dark'>
 								Already have an account?{' '}
 								<Link href='/sign-in' className='text-primary font-semibold'>
 									Sign in
@@ -138,7 +138,7 @@ export default function ProcessingPage() {
 							<h2 className='text-2xl font-semibold mb-4 text-black1 dark:text-white'>
 								Account Created Successfully!
 							</h2>
-							<p className='mb-6 text-gray-600 dark:text-gray-400'>
+							<p className='mb-6 text-muted dark:text-muted-dark'>
 								Welcome! You can now proceed with your payment.
 							</p>
 						</div>
@@ -147,15 +147,15 @@ export default function ProcessingPage() {
 			</div>
 
 			{/* Splitter */}
-			<div className='hidden md:block w-px bg-gray-300 dark:bg-gray-50/20'></div>
+			<div className='hidden md:block w-px bg-gray-300 dark:bg-warm-50/20'></div>
 
 			{/* Payment Checkout Section */}
-			<div className='lg:w-1/2 w-[100%] flex items-center justify-center p-8 bg-gray-50 dark:bg-black1'>
+			<div className='lg:w-1/2 w-[100%] flex items-center justify-center p-8 bg-warm-50 dark:bg-black1'>
 				<div className='w-full'>
 					<h2 className='text-2xl font-semibold mb-14 text-black1 dark:text-white'>
 						Payment Checkout
 					</h2>
-					<div className='bg-gray-50 dark:bg-black1 flex items-center justify-center rounded'>
+					<div className='bg-warm-50 dark:bg-black1 flex items-center justify-center rounded'>
 						<div className='flex flex-col 2xl:flex-row gap-8 max-w-4xl mx-auto'>
 							{pricesRenderList.map(price => (
 								<PriceItem

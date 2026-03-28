@@ -68,7 +68,7 @@ const Faq = ({ data, isHomePage }: any) => {
   }
 
   return (
-    <div className="flex justify-center items-center bg-white dark:bg-dark-bg my-16 w-full">
+    <div className="flex justify-center items-center bg-warm-50 dark:bg-dark-bg my-16 w-full">
       <div className="max-w-[1440px] w-full px-4 sm:px-12">
         {isHomePage && (
           <div className="max-w-[624px] mx-auto mb-16">
