@@ -7,6 +7,10 @@ import { processSubscriptionDelete, processInvoicePaid, processCheckoutSuccessWe
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
 export async function POST(req: NextRequest) {
+  if (!stripeService) {
+    return NextResponse.json({ error: 'Stripe is not configured' }, { status: 503 });
+  }
+
   const textParsedBody = await req.text();
   const signature = (await headers()).get("stripe-signature");
   let event: Stripe.Event;

@@ -4,6 +4,8 @@ import config from '@/config'
 import { getFirstAudience, createAudience } from '@/libs/firestore'
 import { Resend } from 'resend'
 
+export const isResendEnabled = Boolean(process.env.RESEND_API_KEY);
+
 let _resend: Resend | null = null
 
 function getResend(): Resend {
@@ -59,4 +61,4 @@ class ResendService {
 	}
 }
 
-export const resendService = new ResendService()
+export const resendService = isResendEnabled ? new ResendService() : null;

@@ -12,13 +12,15 @@ import {
   updateSubscriptionStatus,
 } from '@/libs/firestore';
 
-const stripe = stripeService.stripe;
+function getStripe() {
+  return stripeService!.stripe;
+}
 
 export { getSubscriptionByUserId };
 
 export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Event) {
   const stripeObject: Stripe.Checkout.Session = event.data.object as Stripe.Checkout.Session;
-  const session = await stripeService.findCheckoutSession(stripeObject.id);
+  const session = await stripeService!.findCheckoutSession(stripeObject.id);
   const customerId = session?.customer;
   const priceId = session?.line_items?.data[0]?.price.id;
   const plan = configFile.stripe.products.find((p) => p.priceId === priceId);
@@ -32,7 +34,7 @@ export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Eve
 
   if (customerId) {
     try {
-      customer = (await stripe.customers.retrieve(customerId as string)) as Stripe.Customer;
+      customer = (await getStripe().customers.retrieve(customerId as string)) as Stripe.Customer;
       customerEmail = customer.email;
       stripeCustomerId = customer.id;
     } catch (error) {
@@ -50,7 +52,7 @@ export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Eve
 
     if (!stripeCustomerId) {
       try {
-        const existingCustomers = await stripe.customers.list({
+        const existingCustomers = await getStripe().customers.list({
           email: customerEmail,
           limit: 1,
         });
@@ -59,7 +61,7 @@ export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Eve
           customer = existingCustomers.data[0];
           stripeCustomerId = customer.id;
         } else {
-          customer = await stripe.customers.create({
+          customer = await getStripe().customers.create({
             email: customerEmail,
             metadata: {
               checkout_session_id: stripeObject.id,
@@ -80,12 +82,12 @@ export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Eve
     return NextResponse.json({ error: 'No customer email found for subscription' }, { status: 400 });
   }
 
-  const price = await stripe.prices.retrieve(priceId)
+  const price = await getStripe().prices.retrieve(priceId)
   if (!price) {
     return new Response('Price not found', { status: 500 })
   }
 
-  const product = await stripe.products.retrieve(
+  const product = await getStripe().products.retrieve(
     typeof price.product === 'string' ? price.product : price.product.id
   );
   if (!product) {
@@ -118,7 +120,7 @@ export async function processCheckoutSuccessWebhook(body: any, event: Stripe.Eve
     stripe_customer_id: stripeCustomerId,
   });
 
-  resendService.sendThanksYouEmail(customerEmail)
+  resendService?.sendThanksYouEmail(customerEmail)
 
   return NextResponse.json({}, { status: 200 });
 }

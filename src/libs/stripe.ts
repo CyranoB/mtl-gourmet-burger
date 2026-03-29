@@ -1,7 +1,9 @@
 import Stripe from "stripe";
 
+export const isStripeEnabled = Boolean(process.env.STRIPE_SECRET_KEY);
+
 class StripeService {
-  public stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  public stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
     typescript: true,
   });
 
@@ -27,4 +29,4 @@ class StripeService {
 
 }
 
-export const stripeService = new StripeService()
+export const stripeService = isStripeEnabled ? new StripeService() : null;

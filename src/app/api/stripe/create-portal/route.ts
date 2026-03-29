@@ -5,6 +5,10 @@ import { verifyApiAuth } from "@/libs/verify-api-auth";
 import { getBaseUrl } from "@/helpers/utils";
 
 export async function POST(req: NextRequest) {
+  if (!stripeService) {
+    return NextResponse.json({ error: 'Stripe is not configured' }, { status: 503 });
+  }
+
   const decodedToken = await verifyApiAuth(req);
 
   if (!decodedToken) {

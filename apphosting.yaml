@@ -8,16 +8,24 @@ runConfig:
 env:
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
     value: ""
+    availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    value: ""
+    value: "skeleton-app-85fb1.firebaseapp.com"
+    availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    value: ""
+    value: "skeleton-app-85fb1"
+    availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_APP_ID
     value: ""
+    availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
     value: ""
+    availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_APP_URL
-    value: ""
+    value: "https://my-web-app.web.app"
+    availability: [BUILD, RUNTIME]
+
+secrets:
   - variable: STRIPE_SECRET_KEY
     secret: STRIPE_SECRET_KEY
   - variable: STRIPE_WEBHOOK_SECRET

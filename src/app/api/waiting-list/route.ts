@@ -2,6 +2,10 @@ import { resendService } from '@/libs/resend'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(req: NextRequest) {
+	if (!resendService) {
+		return NextResponse.json({ error: 'Email service is not configured' }, { status: 503 })
+	}
+
 	const { email } = (await req.json()) as { email?: string }
 
 	if (!email) {

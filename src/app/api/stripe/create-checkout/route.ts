@@ -5,9 +5,11 @@ import { verifyApiAuth } from '@/libs/verify-api-auth';
 import { stripeService } from '@/libs/stripe';
 import { getBaseUrl } from '@/helpers/utils';
 
-const stripe = stripeService.stripe;
-
 export async function POST(req: NextRequest) {
+  if (!stripeService) {
+    return NextResponse.json({ error: 'Stripe is not configured' }, { status: 503 });
+  }
+  const stripe = stripeService.stripe;
   try {
     // Parallelize auth verification and body parsing (independent operations)
     const [decodedToken, body] = await Promise.all([
