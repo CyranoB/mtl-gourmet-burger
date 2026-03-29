@@ -24,11 +24,3 @@ env:
   - variable: NEXT_PUBLIC_APP_URL
     value: "https://my-web-app.web.app"
     availability: [BUILD, RUNTIME]
-
-secrets:
-  - variable: STRIPE_SECRET_KEY
-    secret: STRIPE_SECRET_KEY
-  - variable: STRIPE_WEBHOOK_SECRET
-    secret: STRIPE_WEBHOOK_SECRET
-  - variable: RESEND_API_KEY
-    secret: RESEND_API_KEY
