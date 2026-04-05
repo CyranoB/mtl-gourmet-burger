@@ -38,7 +38,7 @@
 		"@radix-ui/react-slot": "^1.1.0",
 		"@radix-ui/react-switch": "^1.1.1",
 		"@radix-ui/react-tooltip": "^1.1.2",
-		"@react-email/components": "^1.0.9",
+		"@react-email/components": "^1.0.11",
 		"@stripe/stripe-js": "^8.9.0",
 		"class-variance-authority": "^0.7.0",
 		"clsx": "^2.1.1",
